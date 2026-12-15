@@ -16,7 +16,6 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/ui/MotionPrimitives";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 const techIcons = {
   bot: Bot,
@@ -53,14 +52,11 @@ export function TechnologySection() {
           <Reveal className="lg:col-span-5">
             <div className="relative overflow-hidden rounded-2xl border border-gold-500/35 bg-navy-950 shadow-xl">
               <img
-                src="/images/academics/hero-innovation.webp"
-                alt="Representative visual of Robotics, AI, Coding and Digital Classrooms — official school photograph pending"
+                src="/images/academics/technology-showcase.webp"
+                alt="Students gathered at Jnana Bharathi Institutions campus ground in Kalyandurg"
                 loading="lazy"
                 className="aspect-[16/9] w-full object-cover"
               />
-              <div className="absolute bottom-3 left-3">
-                <RepresentativeImageBadge />
-              </div>
             </div>
           </Reveal>
         </div>
