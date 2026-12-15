@@ -53,7 +53,7 @@ export function TechnologySection() {
             <div className="relative overflow-hidden rounded-2xl border border-gold-500/35 bg-navy-950 shadow-xl">
               <img
                 src="/images/academics/technology-showcase.webp"
-                alt="Students gathered at Jnana Bharathi Institutions campus ground in Kalyandurg"
+                alt="Teacher instructing students in a classroom at Jnana Bharathi Institutions, Kalyandurg"
                 loading="lazy"
                 className="aspect-[16/9] w-full object-cover"
               />
