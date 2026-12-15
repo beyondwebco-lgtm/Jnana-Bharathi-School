@@ -9,7 +9,6 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { VisionMissionSection } from "@/components/home/VisionMissionSection";
 import { AdmissionCtaBanner } from "@/components/ui/AdmissionCtaBanner";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us | 36+ Years of Educational Excellence Since 1990",
@@ -65,14 +64,11 @@ export default function AboutPage() {
             <div className="space-y-6 lg:col-span-6">
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-lg">
                 <img
-                  src="/images/campus/school-entrance.webp"
-                  alt="Representative architectural visual of Jnana Bharathi School Entrance — official photograph pending"
+                  src="/images/campus/about-campus.webp"
+                  alt="Jnana Bharathi Institutions school campus building and courtyard in Kalyandurg, Andhra Pradesh"
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover"
                 />
-                <div className="absolute bottom-3 left-3">
-                  <RepresentativeImageBadge />
-                </div>
               </div>
 
               <div className="rounded-2xl border border-gold-500/40 bg-navy-900 p-6 text-white">

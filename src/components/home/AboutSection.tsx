@@ -5,7 +5,6 @@ import { siteConfig } from "@/config/site";
 import { aboutPillars } from "@/data/home";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 export function AboutSection() {
   return (
@@ -23,13 +22,10 @@ export function AboutSection() {
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-xl">
                 <img
                   src="/images/campus/about-campus.webp"
-                  alt="Representative architectural visual of Jnana Bharathi Institutions — official school photograph pending"
+                  alt="Jnana Bharathi Institutions school campus building and courtyard in Kalyandurg, Andhra Pradesh"
                   loading="lazy"
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover"
                 />
-                <div className="absolute top-4 left-4">
-                  <RepresentativeImageBadge />
-                </div>
               </div>
 
               {/* Decorative Heritage Badge */}
