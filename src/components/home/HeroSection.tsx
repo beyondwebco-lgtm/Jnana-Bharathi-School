@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { heroImages, type HeroImageSlide } from "@/config/hero";
 
-const AUTOPLAY_INTERVAL_MS = 5000;
+const AUTOPLAY_INTERVAL_MS = 4000;
 const TRANSITION_DURATION_MS = 1000;
 
 export function HeroSection() {
