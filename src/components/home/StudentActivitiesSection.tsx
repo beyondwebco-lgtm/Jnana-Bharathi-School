@@ -16,7 +16,6 @@ import {
   StaggerContainer,
   StaggerItem,
 } from "@/components/ui/MotionPrimitives";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 const activityIcons = [Shield, Medal, Palette, Compass, Flag, Users];
 
@@ -83,18 +82,15 @@ export function StudentActivitiesSection() {
               <div className="col-span-2 overflow-hidden rounded-2xl border border-gold-500/35 bg-navy-900 relative">
                 <img
                   src="/images/facilities/ncc.webp"
-                  alt="Representative visual of NCC Training for Boys and Girls — official school photograph pending"
+                  alt="NCC cadets marching during NCC training at Jnana Bharathi School, Kalyandurg"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />
-                <div className="absolute bottom-3 left-3">
-                  <RepresentativeImageBadge />
-                </div>
               </div>
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-900 relative">
                 <img
                   src="/images/facilities/sports.webp"
-                  alt="Representative visual of Sports and Physical Education — official school photograph pending"
+                  alt="Students playing cricket and volleyball at Jnana Bharathi School, Kalyandurg"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />
@@ -102,7 +98,7 @@ export function StudentActivitiesSection() {
               <div className="overflow-hidden rounded-2xl border border-white/15 bg-navy-900 relative">
                 <img
                   src="/images/facilities/educational-tours.webp"
-                  alt="Representative visual of Educational Tours — official school photograph pending"
+                  alt="Students and teacher on an educational heritage tour at Jnana Bharathi School"
                   loading="lazy"
                   className="aspect-[4/3] w-full object-cover"
                 />

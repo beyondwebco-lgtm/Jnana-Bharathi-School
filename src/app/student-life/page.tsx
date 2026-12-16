@@ -28,6 +28,9 @@ const lifePillars = [
     description:
       "NCC participation builds self-discipline, civic awareness, leadership qualities and pride in teamwork for both boys and girls.",
     image: "/images/facilities/ncc.webp",
+    imageAlt:
+      "NCC cadets marching during NCC training at Jnana Bharathi School, Kalyandurg",
+    isRepresentativePlaceholder: false,
     icon: Shield,
   },
   {
@@ -35,6 +38,9 @@ const lifePillars = [
     description:
       "Structured sports and physical education promote physical fitness, stamina, fair play, discipline and collective spirit.",
     image: "/images/facilities/sports.webp",
+    imageAlt:
+      "Students playing cricket and volleyball at Jnana Bharathi School, Kalyandurg",
+    isRepresentativePlaceholder: false,
     icon: Medal,
   },
   {
@@ -42,6 +48,9 @@ const lifePillars = [
     description:
       "Creative arts sessions encourage students to express imagination, visual observation and originality with confidence.",
     image: "/images/facilities/creative-arts.webp",
+    imageAlt:
+      "Students painting and sketching in the Drawing and Creative Arts session at Jnana Bharathi School, Kalyandurg",
+    isRepresentativePlaceholder: false,
     icon: Palette,
   },
   {
@@ -49,6 +58,9 @@ const lifePillars = [
     description:
       "Organized educational tours provide meaningful learning experiences beyond classroom walls through observation and discovery.",
     image: "/images/facilities/educational-tours.webp",
+    imageAlt:
+      "Students and teacher on an educational heritage tour at Jnana Bharathi School",
+    isRepresentativePlaceholder: false,
     icon: Compass,
   },
 ];
@@ -100,13 +112,21 @@ export default function StudentLifePage() {
                   <div className="relative aspect-[16/10] bg-navy-900">
                     <img
                       src={item.image}
-                      alt={`Representative visual of ${item.title} — official school photograph pending`}
+                      alt={
+                        "imageAlt" in item && item.imageAlt
+                          ? item.imageAlt
+                          : `Representative visual of ${item.title} — official school photograph pending`
+                      }
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                    <div className="absolute bottom-3 left-3">
-                      <RepresentativeImageBadge />
-                    </div>
+                    {("isRepresentativePlaceholder" in item
+                      ? item.isRepresentativePlaceholder !== false
+                      : true) && (
+                      <div className="absolute bottom-3 left-3">
+                        <RepresentativeImageBadge />
+                      </div>
+                    )}
                   </div>
                   <div className="p-6 sm:p-8">
                     <div className="flex items-center gap-3">

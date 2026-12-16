@@ -21,7 +21,7 @@ export const facilitiesList: FacilityItem[] = [
       "Digital classrooms combine traditional teacher-led instruction with interactive visual panels to make complex academic topics clearer and more engaging.",
     image: "/images/facilities/digital-classrooms.webp",
     imageAlt:
-      "Students learning in the digital and computer-equipped classroom at Jnana Bharathi Institutions, Kalyandurg",
+      "Digital Classroom with interactive learning panel at Jnana Bharathi School, Kalyandurg",
     gridSpan: "featured",
     isRepresentativePlaceholder: false,
   },
@@ -35,8 +35,9 @@ export const facilitiesList: FacilityItem[] = [
       "A calm reading environment designed to nurture curiosity, independent study habits and broader knowledge beyond textbooks.",
     image: "/images/facilities/library.webp",
     imageAlt:
-      "Representative visual of School Library facilities — official school photograph pending",
+      "School Library and reading room at Jnana Bharathi School, Kalyandurg",
     gridSpan: "standard",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "sports-physical-education",
@@ -48,8 +49,9 @@ export const facilitiesList: FacilityItem[] = [
       "Regular sports and physical education activities promote active health, sportsmanship, teamwork and resilience alongside academic study.",
     image: "/images/facilities/sports.webp",
     imageAlt:
-      "Representative visual of Sports and Physical Education — official school photograph pending",
+      "Students playing sports and athletics on the playground at Jnana Bharathi School, Kalyandurg",
     gridSpan: "standard",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "ncc-training",
@@ -60,8 +62,9 @@ export const facilitiesList: FacilityItem[] = [
       "National Cadet Corps (NCC) participation instills discipline, leadership, civic responsibility and confidence among both boys and girls.",
     image: "/images/facilities/ncc.webp",
     imageAlt:
-      "Representative visual of NCC Training for boys and girls — official school photograph pending",
+      "NCC cadets marching during NCC training at Jnana Bharathi School, Kalyandurg",
     gridSpan: "standard",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "drawing-creative-arts",
@@ -73,8 +76,9 @@ export const facilitiesList: FacilityItem[] = [
       "Dedicated encouragement for drawing and creative arts helps students express ideas visually and balance analytical study with creativity.",
     image: "/images/facilities/creative-arts.webp",
     imageAlt:
-      "Representative visual of Drawing and Creative Arts — official school photograph pending",
+      "Students painting and sketching in the Drawing and Creative Arts session at Jnana Bharathi School, Kalyandurg",
     gridSpan: "standard",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "educational-tours",
@@ -85,7 +89,8 @@ export const facilitiesList: FacilityItem[] = [
       "Organized educational tours broaden students' perspectives through real-world observation, shared discovery and experiential learning.",
     image: "/images/facilities/educational-tours.webp",
     imageAlt:
-      "Representative visual of Educational Tours — official school photograph pending",
+      "Students and teacher on an educational heritage tour at Jnana Bharathi School",
     gridSpan: "standard",
+    isRepresentativePlaceholder: false,
   },
 ];

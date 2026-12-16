@@ -45,10 +45,10 @@ export const galleryItems: GalleryItem[] = [
     title: "Digital Classrooms & Interactive Panels",
     category: "Classrooms",
     caption:
-      "Students in the digital and computer-equipped classroom at Jnana Bharathi Institutions, Kalyandurg.",
+      "Digital classroom environment with interactive learning panel at Jnana Bharathi School, Kalyandurg.",
     image: "/images/facilities/digital-classrooms.webp",
     imageAlt:
-      "Students learning in the digital classroom at Jnana Bharathi Institutions, Kalyandurg",
+      "Digital Classroom with interactive learning panel at Jnana Bharathi School, Kalyandurg",
     aspect: "wide",
     isRepresentativePlaceholder: false,
   },
@@ -81,60 +81,60 @@ export const galleryItems: GalleryItem[] = [
     title: "NCC Training for Boys and Girls",
     category: "NCC Activities",
     caption:
-      "Representative visual for NCC cadet training and leadership (official photograph pending).",
+      "NCC cadets participating in parade and discipline training at Jnana Bharathi School, Kalyandurg.",
     image: "/images/facilities/ncc.webp",
     imageAlt:
-      "Representative illustration of NCC Activities — official photograph pending",
-    aspect: "tall",
-    isRepresentativePlaceholder: true,
+      "NCC cadets marching during NCC training at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-sports",
     title: "Sports and Physical Education",
     category: "Sports",
     caption:
-      "Representative visual for athletics, teamwork and physical education (official photograph pending).",
+      "Students participating in cricket, volleyball and sports at Jnana Bharathi School, Kalyandurg.",
     image: "/images/facilities/sports.webp",
     imageAlt:
-      "Representative illustration of Sports activities — official photograph pending",
-    aspect: "square",
-    isRepresentativePlaceholder: true,
+      "Students playing cricket and volleyball on the school playground at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-arts",
     title: "Drawing and Creative Arts",
     category: "Creative Arts",
     caption:
-      "Representative visual for student drawing and creative art expression (official photograph pending).",
+      "Students practicing drawing, painting and creative art expression at Jnana Bharathi School, Kalyandurg.",
     image: "/images/facilities/creative-arts.webp",
     imageAlt:
-      "Representative illustration of Creative Arts — official photograph pending",
-    aspect: "square",
-    isRepresentativePlaceholder: true,
+      "Students painting and sketching in the Drawing and Creative Arts session at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-library",
     title: "School Library & Reading Space",
     category: "Library",
     caption:
-      "Representative visual for reading habits and independent study (official photograph pending).",
+      "Students reading and studying in the school library at Jnana Bharathi School, Kalyandurg.",
     image: "/images/facilities/library.webp",
     imageAlt:
-      "Representative illustration of School Library — official photograph pending",
-    aspect: "tall",
-    isRepresentativePlaceholder: true,
+      "School Library and reading room at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-tours",
     title: "Educational Tours & Field Learning",
     category: "Educational Tours",
     caption:
-      "Representative visual for guided educational tours beyond the classroom (official photograph pending).",
+      "Students and faculty exploring heritage sites during guided educational tours at Jnana Bharathi School.",
     image: "/images/facilities/educational-tours.webp",
     imageAlt:
-      "Representative illustration of Educational Tours — official photograph pending",
+      "Students and teacher on an educational heritage tour at Jnana Bharathi School",
     aspect: "wide",
-    isRepresentativePlaceholder: true,
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-events",
