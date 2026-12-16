@@ -1,0 +1,52 @@
+export interface HeroImageSlide {
+  id: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  fit: "contain" | "cover";
+  objectPosition: string;
+}
+
+/**
+ * Centralized Hero Carousel Configuration.
+ * Add, remove, or reorder entries here; place optimized WebP files in /public/images/hero/.
+ */
+export const heroImages: HeroImageSlide[] = [
+  {
+    id: "hero-school-crest",
+    src: "/images/hero/hero-1.webp",
+    alt: "Jnana Bharathi School, Kalyandurg official emblem",
+    width: 1024,
+    height: 1024,
+    fit: "contain",
+    objectPosition: "object-center",
+  },
+  {
+    id: "hero-correspondent",
+    src: "/images/hero/hero-2.webp",
+    alt: "M. Ramesh Babu, Correspondent at Jnana Bharathi Institutions, Kalyandurg",
+    width: 1024,
+    height: 682,
+    fit: "cover",
+    objectPosition: "object-[center_18%]",
+  },
+  {
+    id: "hero-campus-building",
+    src: "/images/hero/hero-3.webp",
+    alt: "Jnana Bharathi Institutions school campus building and courtyard, Kalyandurg",
+    width: 1024,
+    height: 430,
+    fit: "cover",
+    objectPosition: "object-[72%_center]",
+  },
+  {
+    id: "hero-ncc-parade",
+    src: "/images/hero/hero-4.webp",
+    alt: "Jnana Bharathi School NCC cadets marching on campus",
+    width: 1024,
+    height: 576,
+    fit: "cover",
+    objectPosition: "object-center",
+  },
+];

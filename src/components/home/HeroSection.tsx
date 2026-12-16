@@ -1,181 +1,290 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Award, ChevronLeft, ChevronRight, Compass } from "lucide-react";
-import { heroSlides } from "@/data/home";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { heroImages, type HeroImageSlide } from "@/config/hero";
+
+const AUTOPLAY_INTERVAL_MS = 5000;
+const TRANSITION_DURATION_MS = 1000;
 
 export function HeroSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const prefersReducedMotion = useReducedMotion();
+  const total = heroImages.length;
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [transitionEnabled, setTransitionEnabled] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const resumeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeIndex = total > 0 ? trackIndex % total : 0;
+
+  // Detect reduced-motion preference
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % heroSlides.length);
-    }, 6500);
-    return () => clearInterval(timer);
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setPrefersReducedMotion(mq.matches);
+    const onChange = (e: MediaQueryListEvent) =>
+      setPrefersReducedMotion(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const currentSlide = heroSlides[activeIndex];
+  // Preload the next slide before its transition
+  useEffect(() => {
+    if (total <= 1) return;
+    const nextSlide = heroImages[(activeIndex + 1) % total];
+    if (!nextSlide) return;
+    const img = new window.Image();
+    img.src = nextSlide.src;
+  }, [activeIndex, total]);
 
-  const handlePrev = () => {
-    setActiveIndex(
-      (prev) => (prev - 1 + heroSlides.length) % heroSlides.length
-    );
+  const scheduleResume = useCallback(() => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => {
+      setIsPaused(false);
+    }, 300);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  const goNext = useCallback(() => {
+    if (total <= 1) return;
+    if (prefersReducedMotion) {
+      setTransitionEnabled(false);
+      setTrackIndex((prev) => (prev + 1) % total);
+      return;
+    }
+    setTransitionEnabled(true);
+    setTrackIndex((prev) => (prev >= total ? total : prev + 1));
+  }, [total, prefersReducedMotion]);
+
+  const goPrev = useCallback(() => {
+    if (total <= 1) return;
+    if (prefersReducedMotion) {
+      setTransitionEnabled(false);
+      setTrackIndex((prev) => (prev - 1 + total) % total);
+      return;
+    }
+    if (trackIndex === 0) {
+      // Jump seamlessly to cloned tail (trackIndex = total) then animate left to total - 1
+      setTransitionEnabled(false);
+      setTrackIndex(total);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          setTransitionEnabled(true);
+          setTrackIndex(total - 1);
+        });
+      });
+      return;
+    }
+    setTransitionEnabled(true);
+    setTrackIndex((prev) => Math.max(0, prev - 1));
+  }, [total, trackIndex, prefersReducedMotion]);
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (total <= 1) return;
+      if (prefersReducedMotion) {
+        setTransitionEnabled(false);
+        setTrackIndex(index);
+        return;
+      }
+      setTransitionEnabled(true);
+      setTrackIndex(index);
+    },
+    [total, prefersReducedMotion]
+  );
+
+  // Seamless reset when landing on the cloned first slide at index === total
+  useEffect(() => {
+    if (trackIndex !== total || total <= 1) return;
+    const fallback = setTimeout(() => {
+      setTransitionEnabled(false);
+      setTrackIndex(0);
+    }, TRANSITION_DURATION_MS + 60);
+    return () => clearTimeout(fallback);
+  }, [trackIndex, total]);
+
+  const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== trackRef.current || e.propertyName !== "transform") return;
+    if (trackIndex === total) {
+      setTransitionEnabled(false);
+      setTrackIndex(0);
+    }
   };
 
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev + 1) % heroSlides.length);
+  // Automatic 5-second right-to-left loop
+  useEffect(() => {
+    if (total <= 1 || isPaused || prefersReducedMotion) return;
+    const interval = setInterval(() => {
+      goNext();
+    }, AUTOPLAY_INTERVAL_MS);
+    return () => clearInterval(interval);
+  }, [total, isPaused, prefersReducedMotion, goNext]);
+
+  // Mobile touch swipe support
+  const handleTouchStart = (e: React.TouchEvent<HTMLElement>) => {
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    setIsPaused(true);
+    const touch = e.changedTouches[0];
+    if (touch) {
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    }
   };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLElement>) => {
+    const start = touchStartRef.current;
+    const touch = e.changedTouches[0];
+    touchStartRef.current = null;
+
+    if (start && touch) {
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+    scheduleResume();
+  };
+
+  if (total === 0) return null;
+
+  // Append a clone of the first slide for seamless right-to-left infinite looping
+  const trackSlides: Array<HeroImageSlide & { key: string; isClone?: boolean }> =
+    total > 1
+      ? [
+          ...heroImages.map((s) => ({ ...s, key: s.id })),
+          { ...heroImages[0], key: `${heroImages[0].id}-clone`, isClone: true },
+        ]
+      : heroImages.map((s) => ({ ...s, key: s.id }));
 
   return (
     <section
-      aria-label="Jnana Bharathi School Hero"
-      className="relative flex min-h-[600px] items-center overflow-hidden bg-navy-950 text-white sm:min-h-[640px] lg:min-h-[700px]"
+      aria-label="Jnana Bharathi School Hero Image Carousel"
+      aria-roledescription="carousel"
+      className="group relative w-full overflow-hidden bg-white select-none"
+      onMouseEnter={() => {
+        if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+        setIsPaused(true);
+      }}
+      onMouseLeave={() => scheduleResume()}
+      onFocusCapture={() => {
+        if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+        setIsPaused(true);
+      }}
+      onBlurCapture={() => scheduleResume()}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
     >
-      {/* Background Image Slider */}
-      <AnimatePresence mode="sync">
-        <motion.div
-          key={currentSlide.id}
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
+      <h1 className="sr-only">
+        Jnana Bharathi School, Kalyandurg — Educational Excellence Since 1990
+      </h1>
+      {/* Responsive Aspect-Locked Viewport Container (prevents CLS across breakpoints) */}
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[82vh] overflow-hidden bg-white">
+        <div
+          ref={trackRef}
+          onTransitionEnd={handleTransitionEnd}
+          style={{
+            transform: `translate3d(-${trackIndex * 100}%, 0, 0)`,
+            transitionDuration:
+              transitionEnabled && !prefersReducedMotion
+                ? `${TRANSITION_DURATION_MS}ms`
+                : "0ms",
+          }}
+          className={`flex h-full w-full will-change-transform ${
+            transitionEnabled && !prefersReducedMotion
+              ? "transition-transform ease-[cubic-bezier(0.22,1,0.36,1)]"
+              : ""
+          }`}
         >
-          <img
-            src={currentSlide.image}
-            alt={currentSlide.imageAlt}
-            fetchPriority={activeIndex === 0 ? "high" : "auto"}
-            className="h-full w-full object-cover"
-          />
-        </motion.div>
-      </AnimatePresence>
+          {trackSlides.map((slide, idx) => {
+            const isFirstOrNext =
+              idx === 0 ||
+              idx === (activeIndex + 1) % total ||
+              slide.isClone;
 
-      {/* Subtle Dark Institutional Overlay for High Contrast */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-navy-950/92 via-navy-950/78 to-navy-950/55"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-navy-950/85 to-transparent"
-        aria-hidden="true"
-      />
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="max-w-3xl">
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex flex-wrap items-center gap-3"
-          >
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold-500/45 bg-navy-900/80 px-4 py-1.5 text-[11px] font-semibold tracking-[0.22em] text-gold-400 uppercase backdrop-blur-xs">
-              {currentSlide.eyebrow}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-xs">
-              <Award className="h-3.5 w-3.5 text-gold-400" aria-hidden="true" />
-              <span>{currentSlide.highlight}</span>
-            </span>
-          </motion.div>
-
-          <motion.h1
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="mt-6 font-serif text-4xl font-bold leading-[1.12] text-white whitespace-pre-line sm:text-5xl lg:text-[3.75rem]"
-          >
-            {currentSlide.headline}
-          </motion.h1>
-
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={currentSlide.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.4 }}
-              className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg lg:text-xl"
-            >
-              {currentSlide.description}
-            </motion.p>
-          </AnimatePresence>
-
-          <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center"
-          >
-            <Link
-              href="/admissions"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold-500 px-7 py-3.5 text-sm font-semibold text-navy-950 shadow-lg shadow-navy-950/30 transition-all hover:bg-gold-400"
-            >
-              <span>Admission Enquiry</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/about"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-all hover:border-gold-400 hover:bg-white/15"
-            >
-              <Compass className="h-4 w-4 text-gold-400" aria-hidden="true" />
-              <span>Explore Our School</span>
-            </Link>
-          </motion.div>
-
-          {/* Slide Navigation Strip */}
-          <div className="mt-12 flex flex-col gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Hero slides">
-              {heroSlides.map((slide, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`rounded-lg px-3 py-2 text-left text-xs font-medium transition-all ${
-                      isActive
-                        ? "bg-white/15 text-gold-400 ring-1 ring-gold-500/60"
-                        : "text-slate-300 hover:bg-white/10 hover:text-white"
-                    }`}
-                  >
-                    <span className="mr-1.5 font-semibold text-gold-400">
-                      0{idx + 1}.
-                    </span>
-                    <span>{slide.slideTitle}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="flex items-center justify-between gap-3 sm:justify-end">
-              <RepresentativeImageBadge label={currentSlide.placeholderLabel} />
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy-900/70 text-white transition-colors hover:border-gold-400 hover:text-gold-400"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next hero slide"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-navy-900/70 text-white transition-colors hover:border-gold-400 hover:text-gold-400"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+            return (
+              <div
+                key={slide.key}
+                aria-hidden={slide.isClone ? true : idx !== activeIndex}
+                className="relative h-full w-full shrink-0 bg-white"
+              >
+                <img
+                  src={slide.src}
+                  alt={slide.isClone ? "" : slide.alt}
+                  width={slide.width}
+                  height={slide.height}
+                  loading={isFirstOrNext ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  decoding={idx === 0 ? "sync" : "async"}
+                  draggable={false}
+                  className={`block h-full w-full ${
+                    slide.fit === "contain"
+                      ? "object-contain p-3 sm:p-6"
+                      : `object-cover ${slide.objectPosition}`
+                  }`}
+                />
               </div>
-            </div>
-          </div>
+            );
+          })}
         </div>
+
+        {/* Subtle Desktop Hover Previous / Next Controls */}
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label="Previous hero image"
+              className="hidden md:inline-flex absolute top-1/2 left-4 z-10 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy-950/45 text-white opacity-0 backdrop-blur-xs transition-all duration-300 hover:bg-navy-950/75 group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label="Next hero image"
+              className="hidden md:inline-flex absolute top-1/2 right-4 z-10 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-navy-950/45 text-white opacity-0 backdrop-blur-xs transition-all duration-300 hover:bg-navy-950/75 group-hover:opacity-100 focus-visible:opacity-100"
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </>
+        )}
+
+        {/* Minimal Bottom-Center Pagination Dots */}
+        {total > 1 && (
+          <div
+            role="tablist"
+            aria-label="Hero slide pagination"
+            className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-navy-950/35 px-3 py-1.5 backdrop-blur-xs sm:bottom-5"
+          >
+            {heroImages.map((slide, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`Go to slide ${idx + 1} of ${total}`}
+                  onClick={() => goToSlide(idx)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    isActive
+                      ? "w-6 bg-gold-400"
+                      : "w-2 bg-white/65 hover:bg-white"
+                  }`}
+                />
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
