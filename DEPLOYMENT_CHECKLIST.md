@@ -23,7 +23,7 @@ All current WebP images in `public/images/campus/`, `public/images/academics/`, 
 - NCC (boys and girls), sports, drawing/creative arts, educational tours, and school events
 
 ## 4. Management Portraits (`public/images/management/` & `src/data/management.ts`)
-- Add official `.webp` portraits for **M. Ramesh Babu**, **M. Sasikala**, **B. Srisaila**, and **Shaheedha** and update `portraitImage` in `src/data/management.ts`.
+- All four official leadership portraits (**M. Ramesh Babu**, **M. Sasikala**, **B. Srisaila**, and **Shaheedha**) are uploaded and integrated in `public/images/management/`.
 
 ## 5. Official Branding & Statement Approval
 - **Official School Logo**: Official crest uploaded and integrated at `public/images/brand/school-logo.webp` and `src/app/icon.png`.

@@ -13,35 +13,35 @@ export const managementLeadership: LeadershipMember[] = [
     name: "M. Ramesh Babu",
     role: "Correspondent & Management",
     initials: "MR",
-    portraitImage: null,
+    portraitImage: "/images/management/m-ramesh-babu.webp",
     portraitAlt:
-      "Official portrait placeholder for M. Ramesh Babu, Correspondent & Management — photograph pending",
+      "Portrait of M. Ramesh Babu, Correspondent & Management at Jnana Bharathi Institutions",
   },
   {
     id: "m-sasikala",
     name: "M. Sasikala",
     role: "Management",
     initials: "MS",
-    portraitImage: null,
+    portraitImage: "/images/management/m-sasikala.webp",
     portraitAlt:
-      "Official portrait placeholder for M. Sasikala, Management — photograph pending",
+      "Portrait of M. Sasikala, Management at Jnana Bharathi Institutions",
   },
   {
     id: "b-srisaila",
     name: "B. Srisaila",
     role: "Headmaster",
     initials: "BS",
-    portraitImage: null,
+    portraitImage: "/images/management/b-srisaila.webp",
     portraitAlt:
-      "Official portrait placeholder for B. Srisaila, Headmaster — photograph pending",
+      "Portrait of B. Srisaila, Headmaster at Jnana Bharathi Institutions",
   },
   {
     id: "shaheedha",
     name: "Shaheedha",
     role: "Junior College Principal",
     initials: "SH",
-    portraitImage: null,
+    portraitImage: "/images/management/shaheedha.webp",
     portraitAlt:
-      "Official portrait placeholder for Shaheedha, Junior College Principal — photograph pending",
+      "Portrait of Shaheedha, Junior College Principal at Jnana Bharathi Institutions",
   },
 ];

@@ -9,6 +9,11 @@ import { TechnologySection } from "@/components/home/TechnologySection";
 import { SkillDevelopmentSection } from "@/components/home/SkillDevelopmentSection";
 import { FacilitiesAsymmetricSection } from "@/components/home/FacilitiesAsymmetricSection";
 import { StudentActivitiesSection } from "@/components/home/StudentActivitiesSection";
+import { CampusHighlightsShowcaseSection } from "@/components/home/CampusHighlightsShowcaseSection";
+import { CompetitionsAndRecognitionSection } from "@/components/home/CompetitionsAndRecognitionSection";
+import { LabsAndAchievementsSection } from "@/components/home/LabsAndAchievementsSection";
+import { ScienceLaboratoriesSection } from "@/components/home/ScienceLaboratoriesSection";
+import { CampusCelebrationsSection } from "@/components/home/CampusCelebrationsSection";
 import { VisionMissionSection } from "@/components/home/VisionMissionSection";
 import { ManagementSection } from "@/components/home/ManagementSection";
 import { JourneyTimelineSection } from "@/components/home/JourneyTimelineSection";
@@ -35,6 +40,11 @@ export default function HomePage() {
       <SkillDevelopmentSection />
       <FacilitiesAsymmetricSection />
       <StudentActivitiesSection />
+      <CampusHighlightsShowcaseSection />
+      <CompetitionsAndRecognitionSection />
+      <LabsAndAchievementsSection />
+      <ScienceLaboratoriesSection />
+      <CampusCelebrationsSection />
       <VisionMissionSection />
       <ManagementSection />
       <JourneyTimelineSection />
