@@ -30,12 +30,15 @@ const facilityLinks = [
   { label: "Digital Classrooms", href: "/facilities#digital-classrooms" },
   { label: "Computer Education", href: "/facilities#computer-education" },
   { label: "Library Facilities", href: "/facilities#library-facilities" },
-  { label: "Hostel Facilities", href: "/facilities#hostel-facilities" },
   {
-    label: "Transportation Facilities",
-    href: "/facilities#transportation-facilities",
+    label: "Sports & Physical Education",
+    href: "/facilities#sports-physical-education",
   },
-  { label: "NCC & Sports", href: "/facilities#ncc-training" },
+  { label: "NCC Training", href: "/facilities#ncc-training" },
+  {
+    label: "Creative Arts & Tours",
+    href: "/facilities#drawing-creative-arts",
+  },
 ];
 
 export function SiteFooter() {

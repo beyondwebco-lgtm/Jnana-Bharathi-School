@@ -7,7 +7,6 @@ import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBad
 const categories = [
   "All",
   "Academic & Tech",
-  "Student Support",
   "Co-Curricular",
 ] as const;
 
@@ -69,9 +68,11 @@ export function FacilitiesExplorer() {
                   {facility.category}
                 </span>
               </div>
-              <div className="absolute bottom-3 left-3.5">
-                <RepresentativeImageBadge />
-              </div>
+              {facility.isRepresentativePlaceholder !== false && (
+                <div className="absolute bottom-3 left-3.5">
+                  <RepresentativeImageBadge />
+                </div>
+              )}
             </div>
 
             <div className="p-6 sm:p-7">

@@ -25,17 +25,15 @@ export function FacilitiesAsymmetricSection() {
           </Link>
         </div>
 
-        {/* Asymmetric Bento Grid of All 10 Facilities */}
+        {/* Asymmetric Bento Grid of Campus Facilities */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {facilitiesList.map((facility, idx) => {
             const spanClasses =
               idx === 0
                 ? "lg:col-span-6 lg:row-span-2 min-h-[340px]"
-                : idx === 5
+                : idx >= 5
                   ? "lg:col-span-6 min-h-[260px]"
-                  : idx === 1 || idx === 2
-                    ? "lg:col-span-3 min-h-[250px]"
-                    : "lg:col-span-3 min-h-[250px]";
+                  : "lg:col-span-3 min-h-[250px]";
 
             return (
               <Reveal
@@ -56,7 +54,9 @@ export function FacilitiesAsymmetricSection() {
                     <span className="rounded-full bg-gold-500 px-2.5 py-0.5 text-[11px] font-semibold text-navy-950">
                       {facility.category}
                     </span>
-                    <RepresentativeImageBadge label="Representative Visual" />
+                    {facility.isRepresentativePlaceholder !== false && (
+                      <RepresentativeImageBadge label="Representative Visual" />
+                    )}
                   </div>
 
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white">

@@ -1,12 +1,13 @@
 export interface FacilityItem {
   id: string;
   title: string;
-  category: "Academic & Tech" | "Student Support" | "Co-Curricular";
+  category: "Academic & Tech" | "Co-Curricular";
   description: string;
   details: string;
   image: string;
   imageAlt: string;
   gridSpan?: "featured" | "wide" | "standard";
+  isRepresentativePlaceholder?: boolean;
 }
 
 export const facilitiesList: FacilityItem[] = [
@@ -20,8 +21,9 @@ export const facilitiesList: FacilityItem[] = [
       "Digital classrooms combine traditional teacher-led instruction with interactive visual panels to make complex academic topics clearer and more engaging.",
     image: "/images/facilities/digital-classrooms.webp",
     imageAlt:
-      "Representative visual of Digital Classrooms with interactive panels — official school photograph pending",
+      "Students learning in the digital and computer-equipped classroom at Jnana Bharathi Institutions, Kalyandurg",
     gridSpan: "featured",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "computer-education",
@@ -36,19 +38,6 @@ export const facilitiesList: FacilityItem[] = [
     gridSpan: "standard",
   },
   {
-    id: "robotics-ai-coding",
-    title: "Robotics, AI and Coding",
-    category: "Academic & Tech",
-    description:
-      "Opportunities to explore innovation and emerging technologies.",
-    details:
-      "Dedicated exposure to robotics, artificial intelligence and coding fosters logical thinking, curiosity and future-ready problem-solving skills.",
-    image: "/images/facilities/robotics-ai-coding.webp",
-    imageAlt:
-      "Representative visual of Robotics, AI and Coding learning — official school photograph pending",
-    gridSpan: "standard",
-  },
-  {
     id: "library-facilities",
     title: "Library Facilities",
     category: "Academic & Tech",
@@ -60,31 +49,6 @@ export const facilitiesList: FacilityItem[] = [
     imageAlt:
       "Representative visual of School Library facilities — official school photograph pending",
     gridSpan: "standard",
-  },
-  {
-    id: "hostel-facilities",
-    title: "Hostel Facilities",
-    category: "Student Support",
-    description:
-      "Residential facilities supporting students' educational journey.",
-    details:
-      "Residential hostel support is available for students seeking a structured, disciplined study environment alongside their schooling at Jnana Bharathi Institutions.",
-    image: "/images/facilities/hostel.webp",
-    imageAlt:
-      "Representative visual of Hostel Facilities — official school photograph pending",
-    gridSpan: "standard",
-  },
-  {
-    id: "transportation-facilities",
-    title: "Transportation Facilities",
-    category: "Student Support",
-    description: "School transportation facilities for students.",
-    details:
-      "School transportation services support safe and convenient daily commuting for students travelling to and from campus.",
-    image: "/images/facilities/transportation.webp",
-    imageAlt:
-      "Representative visual of School Transportation facilities — official school photograph pending",
-    gridSpan: "wide",
   },
   {
     id: "sports-physical-education",

@@ -45,12 +45,12 @@ export const galleryItems: GalleryItem[] = [
     title: "Digital Classrooms & Interactive Panels",
     category: "Classrooms",
     caption:
-      "Representative visual for interactive classroom learning environments (official photograph pending).",
+      "Students in the digital and computer-equipped classroom at Jnana Bharathi Institutions, Kalyandurg.",
     image: "/images/facilities/digital-classrooms.webp",
     imageAlt:
-      "Representative illustration of Digital Classrooms — official photograph pending",
-    aspect: "tall",
-    isRepresentativePlaceholder: true,
+      "Students learning in the digital classroom at Jnana Bharathi Institutions, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-computer",
