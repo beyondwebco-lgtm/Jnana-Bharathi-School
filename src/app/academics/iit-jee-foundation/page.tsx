@@ -7,7 +7,6 @@ import { PageBanner } from "@/components/ui/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AcademicSubnav } from "@/components/academics/AcademicSubnav";
 import { AdmissionCtaBanner } from "@/components/ui/AdmissionCtaBanner";
-import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "IIT-JEE Foundation Coaching | Jnana Bharathi School Kalyandurg",
@@ -107,16 +106,13 @@ export default function IitJeeFoundationPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-lg">
+              <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-lg">
                 <img
                   src="/images/academics/iit-jee-foundation.webp"
-                  alt="Representative visual of IIT-JEE Foundation Coaching — official school photograph pending"
+                  alt="IIT-JEE Foundation Coaching — Strong Concept Building, Problem-Solving Skills and Early Start at Jnana Bharathi School"
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full object-contain"
                 />
-                <div className="absolute bottom-3 left-3">
-                  <RepresentativeImageBadge />
-                </div>
               </div>
             </div>
           </div>

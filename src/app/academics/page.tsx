@@ -44,6 +44,7 @@ export default function AcademicsPage() {
           <div className="mt-12 space-y-12">
             {academicProgrammes.map((prog, index) => {
               const reversed = index % 2 === 1;
+              const isPlaceholder = prog.isRepresentativePlaceholder !== false;
               return (
                 <article
                   key={prog.id}
@@ -51,19 +52,23 @@ export default function AcademicsPage() {
                   className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200 bg-ivory-50 p-6 sm:p-8 lg:grid-cols-12 lg:gap-10 scroll-mt-28"
                 >
                   <div
-                    className={`relative overflow-hidden rounded-xl border border-slate-200 bg-navy-900 lg:col-span-5 ${
-                      reversed ? "lg:order-2" : ""
-                    }`}
+                    className={`relative overflow-hidden rounded-xl border border-slate-200 lg:col-span-5 ${
+                      isPlaceholder ? "bg-navy-900" : "bg-white p-2"
+                    } ${reversed ? "lg:order-2" : ""}`}
                   >
                     <img
                       src={prog.image}
                       alt={prog.imageAlt}
                       loading="lazy"
-                      className="aspect-[16/10] w-full object-cover"
+                      className={`aspect-[16/10] w-full ${
+                        isPlaceholder ? "object-cover" : "object-contain"
+                      }`}
                     />
-                    <div className="absolute bottom-3 left-3">
-                      <RepresentativeImageBadge />
-                    </div>
+                    {isPlaceholder && (
+                      <div className="absolute bottom-3 left-3">
+                        <RepresentativeImageBadge />
+                      </div>
+                    )}
                   </div>
 
                   <div

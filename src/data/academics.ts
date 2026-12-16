@@ -8,6 +8,7 @@ export interface AcademicProgramme {
   image: string;
   imageAlt: string;
   href: string;
+  isRepresentativePlaceholder?: boolean;
 }
 
 export interface TechInitiative {
@@ -41,8 +42,9 @@ export const academicProgrammes: AcademicProgramme[] = [
     ],
     image: "/images/academics/primary-education.webp",
     imageAlt:
-      "Representative visual for Primary Education classroom learning — official school photograph pending",
+      "Primary Education — Concept Based Learning, Interactive Activities and Holistic Development at Jnana Bharathi School",
     href: "/academics#primary-education",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "secondary-education",
@@ -60,8 +62,9 @@ export const academicProgrammes: AcademicProgramme[] = [
     ],
     image: "/images/academics/secondary-education.webp",
     imageAlt:
-      "Representative visual for Secondary Education academic study — official school photograph pending",
+      "Secondary Education — Academic Excellence, Exam Preparation and Career Guidance at Jnana Bharathi School",
     href: "/academics#secondary-education",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "iit-jee-foundation",
@@ -79,8 +82,9 @@ export const academicProgrammes: AcademicProgramme[] = [
     ],
     image: "/images/academics/iit-jee-foundation.webp",
     imageAlt:
-      "Representative visual for IIT-JEE Foundation Coaching — official school photograph pending",
+      "IIT-JEE Foundation Coaching — Strong Concept Building, Problem-Solving Skills and Early Start at Jnana Bharathi School",
     href: "/academics/iit-jee-foundation",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "slrc-enrichment",
@@ -98,8 +102,9 @@ export const academicProgrammes: AcademicProgramme[] = [
     ],
     image: "/images/academics/slrc-enrichment.webp",
     imageAlt:
-      "Representative visual for SLRC and Academic Enrichment programmes — official school photograph pending",
+      "SLRC and Academic Enrichment — Skill Development, Creative Learning and Enrichment Programs at Jnana Bharathi School",
     href: "/academics#slrc-enrichment",
+    isRepresentativePlaceholder: false,
   },
 ];
 
