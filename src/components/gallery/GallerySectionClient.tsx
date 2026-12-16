@@ -132,29 +132,29 @@ export function GallerySectionClient({
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/15 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
+                  <div className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/15 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
 
                   <div className="absolute top-3 left-3 right-3 flex items-start justify-between gap-2">
                     <span className="rounded-full bg-gold-500 px-2.5 py-0.5 text-[11px] font-semibold text-navy-950">
                       {item.category}
                     </span>
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
+                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
                       <Expand className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </div>
 
                   {item.isRepresentativePlaceholder && (
-                    <div className="absolute right-3 bottom-14 left-3">
+                    <div className="absolute right-3 bottom-3 left-3 sm:bottom-14">
                       <RepresentativeImageBadge />
                     </div>
                   )}
-
-                  <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white">
-                    <h3 className="font-serif text-base font-semibold leading-snug sm:text-lg">
-                      {item.title}
-                    </h3>
-                  </figcaption>
                 </div>
+
+                <figcaption className="bg-white p-3.5 text-navy-900 sm:bg-transparent sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-4 sm:text-white">
+                  <h3 className="font-serif text-base font-semibold leading-snug sm:text-lg">
+                    {item.title}
+                  </h3>
+                </figcaption>
               </button>
             </motion.figure>
           );
@@ -171,7 +171,7 @@ export function GallerySectionClient({
             initial={prefersReducedMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/92 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/92 p-2.5 sm:p-4 backdrop-blur-sm"
             onClick={closeLightbox}
             onTouchStart={(e) => {
               touchStartX.current = e.changedTouches[0]?.clientX ?? null;
@@ -191,19 +191,19 @@ export function GallerySectionClient({
               className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-gold-500/30 bg-navy-900 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-white">
-                <div>
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-white sm:px-5 sm:py-3.5">
+                <div className="min-w-0">
                   <span className="text-[11px] font-semibold tracking-wider text-gold-400 uppercase">
                     {activeItem.category}
                   </span>
-                  <h3 className="font-serif text-lg font-semibold">
+                  <h3 className="truncate font-serif text-base font-semibold sm:text-lg">
                     {activeItem.title}
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={closeLightbox}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
                   aria-label="Close gallery preview"
                 >
                   <X className="h-5 w-5" aria-hidden="true" />
@@ -223,7 +223,7 @@ export function GallerySectionClient({
                       type="button"
                       onClick={showPrev}
                       aria-label="Previous image"
-                      className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy-950/80 text-white border border-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
+                      className="absolute top-1/2 left-2 -translate-y-1/2 inline-flex h-9 w-9 sm:left-3 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-navy-950/80 text-white border border-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
                     >
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                     </button>
@@ -231,7 +231,7 @@ export function GallerySectionClient({
                       type="button"
                       onClick={showNext}
                       aria-label="Next image"
-                      className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy-950/80 text-white border border-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
+                      className="absolute top-1/2 right-2 -translate-y-1/2 inline-flex h-9 w-9 sm:right-3 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-navy-950/80 text-white border border-white/20 transition-colors hover:bg-gold-500 hover:text-navy-950"
                     >
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
                     </button>

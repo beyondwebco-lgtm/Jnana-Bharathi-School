@@ -59,9 +59,9 @@ export function SiteHeader() {
       }`}
     >
       {/* Top Information Bar */}
-      <div className="bg-navy-950 text-xs text-slate-200 border-b border-gold-500/20">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-1.5 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+      <div className="bg-navy-950 text-[11px] sm:text-xs text-slate-200 border-b border-gold-500/20">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-3 py-1.5 sm:px-6 sm:py-2 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5">
             <span className="inline-flex items-center gap-1.5 text-gold-400 font-medium">
               <Calendar className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Established in {siteConfig.established}</span>
@@ -80,11 +80,11 @@ export function SiteHeader() {
                 className="h-3.5 w-3.5 shrink-0 text-gold-400"
                 aria-hidden="true"
               />
-              <span>Kalyandurg, Andhra Pradesh</span>
+              <span>Kalyandurg, AP</span>
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
             {siteConfig.contact.phoneDisplay && siteConfig.contact.phoneHref && (
               <a
                 href={siteConfig.contact.phoneHref}
@@ -106,7 +106,7 @@ export function SiteHeader() {
             {!siteConfig.contact.phoneDisplay && !siteConfig.contact.email && (
               <Link
                 href="/contact"
-                className="text-slate-300 transition-colors hover:text-gold-400"
+                className="hidden sm:inline text-slate-300 transition-colors hover:text-gold-400"
               >
                 Dodagatta Road, Kalyandurg – 515761
               </Link>
@@ -117,18 +117,23 @@ export function SiteHeader() {
 
       {/* Main Navigation Bar */}
       <div className="border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:h-18 sm:gap-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="flex shrink-0 items-center gap-3 group"
+            className="flex min-w-0 items-center gap-2 sm:gap-3 group"
             aria-label={`${siteConfig.schoolName} — Home`}
           >
-            <SchoolCrest size={44} variant="light" />
-            <div className="leading-tight">
-              <span className="block font-serif text-lg font-bold tracking-tight text-navy-900 sm:text-xl">
+            <SchoolCrest
+              size={44}
+              fluid
+              variant="light"
+              className="h-9 w-9 sm:h-11 sm:w-11 lg:h-10 lg:w-10 xl:h-11 xl:w-11"
+            />
+            <div className="min-w-0 leading-tight">
+              <span className="block truncate font-serif text-base font-bold tracking-tight text-navy-900 sm:text-lg lg:text-[17px] xl:text-xl">
                 {siteConfig.schoolName}
               </span>
-              <span className="block text-[11px] font-medium tracking-[0.12em] text-slate-500 uppercase">
+              <span className="block truncate text-[10px] font-medium tracking-[0.08em] text-slate-500 uppercase sm:text-[11px] sm:tracking-[0.12em]">
                 {siteConfig.institutionName}
               </span>
             </div>
@@ -137,7 +142,7 @@ export function SiteHeader() {
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Main navigation"
-            className="hidden xl:flex items-center gap-1"
+            className="hidden xl:flex items-center gap-0.5 2xl:gap-1"
           >
             {siteConfig.mainNav.map((item) => {
               const active = isActive(item.href);
@@ -145,7 +150,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative whitespace-nowrap rounded-md px-3 py-2 font-[family-name:var(--font-inter)] text-[13.5px] font-medium transition-colors ${
+                  className={`relative whitespace-nowrap rounded-md px-2.5 py-2 2xl:px-3 font-[family-name:var(--font-inter)] text-[13px] 2xl:text-[13.5px] font-medium transition-colors ${
                     active
                       ? "text-royal-600 bg-ice-50"
                       : "text-charcoal-900 hover:text-royal-600 hover:bg-ice-50/70"
@@ -155,7 +160,7 @@ export function SiteHeader() {
                   {item.label}
                   {active && (
                     <span
-                      className="absolute inset-x-3 bottom-1 h-[2px] rounded-full bg-gold-500"
+                      className="absolute inset-x-2.5 2xl:inset-x-3 bottom-1 h-[2px] rounded-full bg-gold-500"
                       aria-hidden="true"
                     />
                   )}
@@ -164,7 +169,7 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Tablet Condensed Nav */}
+          {/* Tablet Condensed Nav (1024px–1279px) */}
           <nav
             aria-label="Main navigation"
             className="hidden lg:flex xl:hidden items-center gap-0.5"
@@ -175,7 +180,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap rounded-md px-2 py-2 font-[family-name:var(--font-inter)] text-xs font-medium transition-colors ${
+                  className={`whitespace-nowrap rounded-md px-1.5 py-1.5 font-[family-name:var(--font-inter)] text-[11.5px] font-medium transition-colors ${
                     active
                       ? "text-royal-600 bg-ice-50"
                       : "text-charcoal-900 hover:text-royal-600 hover:bg-ice-50/70"
@@ -188,10 +193,10 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/admissions"
-              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-gold-500 px-4 py-2.5 text-xs font-semibold text-navy-950 shadow-sm transition-all hover:bg-gold-400 lg:px-5 lg:text-sm"
+              className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-gold-500 px-3.5 py-2 text-xs font-semibold text-navy-950 shadow-sm transition-all hover:bg-gold-400 xl:px-5 xl:py-2.5 xl:text-sm"
             >
               <span>Admission Enquiry</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -200,7 +205,7 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-navy-900 transition-colors hover:bg-ice-50 lg:hidden"
+              className="inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-lg border border-slate-200 text-navy-900 transition-colors hover:bg-ice-50 lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"

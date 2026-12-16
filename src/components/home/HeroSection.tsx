@@ -263,7 +263,7 @@ export function HeroSection() {
           <div
             role="tablist"
             aria-label="Hero slide pagination"
-            className="absolute bottom-3.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full bg-navy-950/35 px-3 py-1.5 backdrop-blur-xs sm:bottom-5"
+            className="absolute bottom-2.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-full bg-navy-950/35 px-2 py-0.5 backdrop-blur-xs sm:bottom-5 sm:gap-1 sm:px-2.5 sm:py-1"
           >
             {heroImages.map((slide, idx) => {
               const isActive = idx === activeIndex;
@@ -275,12 +275,16 @@ export function HeroSection() {
                   aria-selected={isActive}
                   aria-label={`Go to slide ${idx + 1} of ${total}`}
                   onClick={() => goToSlide(idx)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    isActive
-                      ? "w-6 bg-gold-400"
-                      : "w-2 bg-white/65 hover:bg-white"
-                  }`}
-                />
+                  className="inline-flex min-h-[26px] min-w-[22px] items-center justify-center rounded-full px-0.5 focus-visible:outline-2 focus-visible:outline-gold-400"
+                >
+                  <span
+                    className={`block h-2 rounded-full transition-all duration-300 ${
+                      isActive
+                        ? "w-6 bg-gold-400"
+                        : "w-2 bg-white/70 hover:bg-white"
+                    }`}
+                  />
+                </button>
               );
             })}
           </div>

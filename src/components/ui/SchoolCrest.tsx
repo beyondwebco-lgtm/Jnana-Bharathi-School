@@ -5,12 +5,14 @@ interface SchoolCrestProps {
   className?: string;
   size?: number;
   variant?: "dark" | "light";
+  fluid?: boolean;
 }
 
 export function SchoolCrest({
   className = "",
   size = 46,
   variant = "light",
+  fluid = false,
 }: SchoolCrestProps) {
   const ringStyle =
     variant === "dark"
@@ -23,7 +25,7 @@ export function SchoolCrest({
       alt="Jnana Bharathi School, Kalyandurg Official Logo"
       width={size}
       height={size}
-      style={{ width: size, height: size }}
+      style={fluid ? undefined : { width: size, height: size }}
       className={`shrink-0 rounded-full object-cover shadow-xs ${ringStyle} ${className}`}
     />
   );

@@ -53,7 +53,7 @@ export function CompetitionsAndRecognitionSection() {
         {/* Part 1: Award Presentations & Campus Felicitation */}
         <div className="mt-12">
           <div className="mb-5 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
               <Trophy className="h-4 w-4" aria-hidden="true" />
             </span>
             <h3 className="font-serif text-xl font-bold text-navy-900 sm:text-2xl">
@@ -78,24 +78,24 @@ export function CompetitionsAndRecognitionSection() {
                         loading="lazy"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-950/20 to-transparent" />
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-950/20 to-transparent" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                         <span className="rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold text-navy-950">
                           {item.tag}
                         </span>
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
                           <Expand className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </div>
-                      <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                        <h4 className="font-serif text-lg font-bold leading-snug sm:text-xl">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                          {item.caption}
-                        </p>
-                      </figcaption>
                     </div>
+                    <figcaption className="bg-ivory-50 p-4 text-navy-900 sm:bg-transparent sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-5 sm:text-white">
+                      <h4 className="font-serif text-base font-bold leading-snug sm:text-xl">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm sm:text-slate-200">
+                        {item.caption}
+                      </p>
+                    </figcaption>
                   </button>
                 </figure>
               </Reveal>
@@ -147,7 +147,7 @@ export function CompetitionsAndRecognitionSection() {
         {/* Part 2: Outdoor Drawing Competition & Pencil Shading */}
         <div className="mt-14">
           <div className="mb-5 flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
               <Palette className="h-4 w-4" aria-hidden="true" />
             </span>
             <h3 className="font-serif text-xl font-bold text-navy-900 sm:text-2xl">
@@ -172,24 +172,24 @@ export function CompetitionsAndRecognitionSection() {
                         loading="lazy"
                         className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-950/20 to-transparent" />
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                      <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-navy-950/88 via-navy-950/20 to-transparent" />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
                         <span className="rounded-full bg-gold-500 px-3 py-1 text-[11px] font-semibold text-navy-950">
                           {item.tag}
                         </span>
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
+                        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-950/75 text-white transition-colors group-hover:bg-gold-500 group-hover:text-navy-950">
                           <Expand className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </div>
-                      <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-                        <h4 className="font-serif text-lg font-bold leading-snug sm:text-xl">
-                          {item.title}
-                        </h4>
-                        <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
-                          {item.caption}
-                        </p>
-                      </figcaption>
                     </div>
+                    <figcaption className="bg-white p-4 text-navy-900 sm:bg-transparent sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-5 sm:text-white">
+                      <h4 className="font-serif text-base font-bold leading-snug sm:text-xl">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm sm:text-slate-200">
+                        {item.caption}
+                      </p>
+                    </figcaption>
                   </button>
                 </figure>
               </Reveal>

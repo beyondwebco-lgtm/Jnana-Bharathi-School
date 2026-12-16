@@ -18,7 +18,7 @@ export function ContactLocationSection() {
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
       {/* Left Column: Address, Map & Contact Channels */}
       <div className="space-y-6 lg:col-span-5">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
           <p className="text-xs font-semibold tracking-[0.18em] text-royal-600 uppercase">
             Institutional Campus
           </p>
@@ -110,13 +110,13 @@ export function ContactLocationSection() {
             {contact.email ? (
               <a
                 href={`mailto:${contact.email}`}
-                className="flex min-h-[46px] items-center justify-between rounded-xl border border-slate-200 bg-ice-50 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:bg-white"
+                className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-ice-50 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:bg-white"
               >
-                <span className="inline-flex items-center gap-2.5">
-                  <Mail className="h-4 w-4 text-royal-600" aria-hidden="true" />
-                  <span>{contact.email}</span>
+                <span className="inline-flex min-w-0 items-center gap-2.5">
+                  <Mail className="h-4 w-4 shrink-0 text-royal-600" aria-hidden="true" />
+                  <span className="break-all">{contact.email}</span>
                 </span>
-                <span className="text-xs text-royal-600">Email Us</span>
+                <span className="shrink-0 text-xs text-royal-600">Email Us</span>
               </a>
             ) : (
               <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-600">

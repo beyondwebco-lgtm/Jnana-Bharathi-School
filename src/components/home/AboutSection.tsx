@@ -12,11 +12,11 @@ export function AboutSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Asymmetric Photography Column */}
-          <Reveal direction="right" className="relative lg:col-span-6">
+          <Reveal direction="right" className="relative mb-2 sm:mb-6 lg:mb-0 lg:col-span-6">
             <div className="relative">
               {/* Decorative Gold Frame Offset */}
               <div
-                className="pointer-events-none absolute -top-4 -left-4 hidden h-3/4 w-3/4 rounded-2xl border-2 border-gold-500/45 sm:block"
+                className="pointer-events-none absolute -top-3 -left-3 hidden h-3/4 w-3/4 rounded-2xl border-2 border-gold-500/45 sm:block lg:-top-4 lg:-left-4"
                 aria-hidden="true"
               />
               <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-xl">
@@ -29,11 +29,11 @@ export function AboutSection() {
               </div>
 
               {/* Decorative Heritage Badge */}
-              <div className="mt-4 inline-flex items-center gap-3 rounded-xl border border-gold-500/50 bg-navy-900 px-5 py-4 text-white shadow-lg sm:absolute sm:-right-4 sm:-bottom-6 sm:mt-0">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold-500 font-serif text-lg font-bold text-navy-950">
+              <div className="mt-4 flex w-full items-center gap-3 rounded-xl border border-gold-500/50 bg-navy-900 px-4 py-3.5 text-white shadow-lg sm:mt-0 sm:w-auto sm:inline-flex sm:px-5 sm:py-4 sm:absolute sm:right-3 sm:-bottom-5 lg:right-4">
+                <div className="flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-lg bg-gold-500 font-serif text-base sm:text-lg font-bold text-navy-950">
                   36+
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="font-serif text-sm font-bold text-white sm:text-base">
                     36+ Years of Educational Legacy
                   </p>

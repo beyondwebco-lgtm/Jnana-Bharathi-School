@@ -496,7 +496,7 @@ export function AdmissionEnquiryForm({
             onChange={(e) => updateField("consent", e.target.checked)}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? "consent-error" : undefined}
-            className="mt-1 h-4 w-4 rounded border-slate-300 text-navy-900 focus:ring-gold-500"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-navy-900 focus:ring-gold-500"
           />
           <span className="text-xs leading-relaxed text-slate-600 sm:text-sm">
             I confirm that I am the parent or guardian of the student and
@@ -577,7 +577,7 @@ export function AdmissionEnquiryForm({
               )}
             </button>
           </div>
-          <pre className="mt-2.5 whitespace-pre-wrap font-sans text-xs leading-relaxed text-charcoal-900">
+          <pre className="mt-2.5 overflow-x-auto whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-charcoal-900">
             {preparedMessage}
           </pre>
         </div>

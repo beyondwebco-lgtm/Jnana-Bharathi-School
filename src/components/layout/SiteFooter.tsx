@@ -68,7 +68,7 @@ export function SiteFooter() {
               {siteConfig.aboutSummary}
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold-500/35 bg-navy-900 px-3.5 py-1.5 text-xs font-medium text-gold-400">
+            <div className="mt-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl sm:rounded-full border border-gold-500/35 bg-navy-900 px-3.5 py-1.5 text-xs font-medium text-gold-400">
               <span>Established in 1990</span>
               <span aria-hidden="true">•</span>
               <span>36+ Years of Educational Legacy</span>

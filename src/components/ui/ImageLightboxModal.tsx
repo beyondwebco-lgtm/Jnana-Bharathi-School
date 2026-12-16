@@ -59,7 +59,7 @@ export function ImageLightboxModal({
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/92 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-navy-950/92 p-2.5 sm:p-4 backdrop-blur-sm"
           onClick={onClose}
           onTouchStart={(e) => {
             touchStartX.current = e.changedTouches[0]?.clientX ?? null;
@@ -79,19 +79,19 @@ export function ImageLightboxModal({
             className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-gold-500/35 bg-navy-900 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-white">
-              <div>
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-white sm:px-5 sm:py-3.5">
+              <div className="min-w-0">
                 <span className="text-[11px] font-semibold tracking-wider text-gold-400 uppercase">
                   {activeItem.tag}
                 </span>
-                <h3 className="font-serif text-lg font-semibold">
+                <h3 className="truncate font-serif text-base font-semibold sm:text-lg">
                   {activeItem.title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:bg-white/10"
                 aria-label="Close image preview"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function ImageLightboxModal({
                     type="button"
                     onClick={onPrev}
                     aria-label="Previous image"
-                    className="absolute top-1/2 left-3 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white transition-colors hover:bg-gold-500 hover:text-navy-950"
+                    className="absolute top-1/2 left-2 -translate-y-1/2 inline-flex h-9 w-9 sm:left-3 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white transition-colors hover:bg-gold-500 hover:text-navy-950"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -119,7 +119,7 @@ export function ImageLightboxModal({
                     type="button"
                     onClick={onNext}
                     aria-label="Next image"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white transition-colors hover:bg-gold-500 hover:text-navy-950"
+                    className="absolute top-1/2 right-2 -translate-y-1/2 inline-flex h-9 w-9 sm:right-3 sm:h-11 sm:w-11 items-center justify-center rounded-full border border-white/20 bg-navy-950/80 text-white transition-colors hover:bg-gold-500 hover:text-navy-950"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>

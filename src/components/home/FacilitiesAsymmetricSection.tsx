@@ -41,16 +41,16 @@ export function FacilitiesAsymmetricSection() {
                 delay={Math.min(idx * 0.04, 0.25)}
                 className={spanClasses}
               >
-                <article className="group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-xs">
+                <article className="group relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-navy-900 shadow-xs sm:min-h-[290px]">
                   <img
                     src={facility.image}
                     alt={facility.imageAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-navy-950/92 via-navy-950/45 to-navy-950/15" />
 
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 p-3.5 sm:p-4">
                     <span className="rounded-full bg-gold-500 px-2.5 py-0.5 text-[11px] font-semibold text-navy-950">
                       {facility.category}
                     </span>
@@ -59,10 +59,10 @@ export function FacilitiesAsymmetricSection() {
                     )}
                   </div>
 
-                  <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  <div className="relative z-10 mt-10 p-4 text-white sm:p-5">
                     <h3
                       className={`font-serif font-bold leading-snug ${
-                        idx === 0 ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
+                        idx === 0 ? "text-xl sm:text-2xl lg:text-3xl" : "text-lg sm:text-xl"
                       }`}
                     >
                       {facility.title}
