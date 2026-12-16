@@ -26,18 +26,6 @@ export const facilitiesList: FacilityItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
-    id: "computer-education",
-    title: "Computer Education",
-    category: "Academic & Tech",
-    description: "Computer education and practical technology training.",
-    details:
-      "Dedicated computer education sessions help students build practical computing proficiency and confidence with essential software and digital skills.",
-    image: "/images/facilities/computer-education.webp",
-    imageAlt:
-      "Representative visual of Computer Education lab — official school photograph pending",
-    gridSpan: "standard",
-  },
-  {
     id: "library-facilities",
     title: "Library Facilities",
     category: "Academic & Tech",

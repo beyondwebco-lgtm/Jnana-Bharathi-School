@@ -28,7 +28,6 @@ const academicLinks = [
 
 const facilityLinks = [
   { label: "Digital Classrooms", href: "/facilities#digital-classrooms" },
-  { label: "Computer Education", href: "/facilities#computer-education" },
   { label: "Library Facilities", href: "/facilities#library-facilities" },
   {
     label: "Sports & Physical Education",
@@ -36,9 +35,10 @@ const facilityLinks = [
   },
   { label: "NCC Training", href: "/facilities#ncc-training" },
   {
-    label: "Creative Arts & Tours",
+    label: "Drawing & Creative Arts",
     href: "/facilities#drawing-creative-arts",
   },
+  { label: "Educational Tours", href: "/facilities#educational-tours" },
 ];
 
 export function SiteFooter() {

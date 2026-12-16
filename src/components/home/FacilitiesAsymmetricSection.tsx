@@ -30,10 +30,10 @@ export function FacilitiesAsymmetricSection() {
           {facilitiesList.map((facility, idx) => {
             const spanClasses =
               idx === 0
-                ? "lg:col-span-6 lg:row-span-2 min-h-[340px]"
-                : idx >= 5
-                  ? "lg:col-span-6 min-h-[260px]"
-                  : "lg:col-span-3 min-h-[250px]";
+                ? "lg:col-span-6 min-h-[300px]"
+                : idx <= 2
+                  ? "lg:col-span-3 min-h-[300px]"
+                  : "lg:col-span-4 min-h-[260px]";
 
             return (
               <Reveal
