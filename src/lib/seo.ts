@@ -76,7 +76,14 @@ export function getSchoolStructuredData() {
       "Jnana Bharathi Institutions, Kalyandurg, provides quality primary and secondary education since June 1990, along with IIT-JEE Foundation coaching, digital classrooms, robotics, AI, coding, NCC, hostel and transportation facilities.",
     ...(origin ? { url: origin } : {}),
     ...(siteConfig.contact.phoneDisplay
-      ? { telephone: siteConfig.contact.phoneDisplay }
+      ? {
+          telephone: siteConfig.contact.secondaryPhoneDisplay
+            ? [
+                siteConfig.contact.phoneDisplay,
+                siteConfig.contact.secondaryPhoneDisplay,
+              ]
+            : siteConfig.contact.phoneDisplay,
+        }
       : {}),
     ...(siteConfig.contact.email ? { email: siteConfig.contact.email } : {}),
     address: {

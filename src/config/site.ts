@@ -42,9 +42,12 @@ export const siteConfig = {
      * Populate official details before production launch.
      * Phone, WhatsApp, and email actions activate automatically when set.
      */
-    phoneDisplay: null as string | null,
-    phoneHref: null as string | null,
-    whatsappNumber: null as string | null, // e.g. "91XXXXXXXXXX" (digits only with country code)
+    phoneDisplay: "+91 94402 15655" as string | null,
+    phoneHref: "tel:+919440215655" as string | null,
+    whatsappNumber: "919440215655" as string | null,
+    secondaryPhoneDisplay: "+91 98669 24537" as string | null,
+    secondaryPhoneHref: "tel:+919866924537" as string | null,
+    secondaryWhatsappNumber: "919866924537" as string | null,
     email: "jnanabharathi977@gmail.com" as string | null,
     officeHours: "Monday – Saturday (Working Days)",
   },

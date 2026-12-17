@@ -94,6 +94,16 @@ export function SiteHeader() {
                 <span>{siteConfig.contact.phoneDisplay}</span>
               </a>
             )}
+            {siteConfig.contact.secondaryPhoneDisplay &&
+              siteConfig.contact.secondaryPhoneHref && (
+                <a
+                  href={siteConfig.contact.secondaryPhoneHref}
+                  className="hidden lg:inline-flex items-center gap-1.5 transition-colors hover:text-gold-400"
+                >
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-gold-400" aria-hidden="true" />
+                  <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
+              )}
             {siteConfig.contact.email && (
               <a
                 href={`mailto:${siteConfig.contact.email}`}
@@ -312,16 +322,28 @@ export function SiteHeader() {
                     {siteConfig.address.district}, {siteConfig.address.state} –{" "}
                     {siteConfig.address.postalCode}
                   </p>
-                  {siteConfig.contact.phoneDisplay &&
-                    siteConfig.contact.phoneHref && (
-                      <a
-                        href={siteConfig.contact.phoneHref}
-                        className="mt-2 inline-flex items-center gap-1.5 font-medium text-royal-600"
-                      >
-                        <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>{siteConfig.contact.phoneDisplay}</span>
-                      </a>
-                    )}
+                  <div className="mt-2 flex flex-col gap-1.5">
+                    {siteConfig.contact.phoneDisplay &&
+                      siteConfig.contact.phoneHref && (
+                        <a
+                          href={siteConfig.contact.phoneHref}
+                          className="inline-flex items-center gap-1.5 font-medium text-royal-600"
+                        >
+                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{siteConfig.contact.phoneDisplay}</span>
+                        </a>
+                      )}
+                    {siteConfig.contact.secondaryPhoneDisplay &&
+                      siteConfig.contact.secondaryPhoneHref && (
+                        <a
+                          href={siteConfig.contact.secondaryPhoneHref}
+                          className="inline-flex items-center gap-1.5 font-medium text-royal-600"
+                        >
+                          <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{siteConfig.contact.secondaryPhoneDisplay}</span>
+                        </a>
+                      )}
+                  </div>
                 </div>
               </nav>
             </motion.aside>

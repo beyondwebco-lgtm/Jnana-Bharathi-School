@@ -124,8 +124,7 @@ export function AdmissionEnquiryForm({
     return lines.join("\n");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitToWhatsApp = (targetNumber: string | null) => {
     const validationErrors = validate(values);
     setErrors(validationErrors);
     setCopied(false);
@@ -138,10 +137,17 @@ export function AdmissionEnquiryForm({
     const text = buildWhatsAppText(values);
     setPreparedMessage(text);
 
-    if (isWhatsAppConfigured && siteConfig.contact.whatsappNumber) {
-      const url = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
+    if (targetNumber) {
+      const url = `https://wa.me/${targetNumber}?text=${encodeURIComponent(text)}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    submitToWhatsApp(
+      isWhatsAppConfigured ? siteConfig.contact.whatsappNumber : null
+    );
   };
 
   const handleCopyPreview = async () => {
@@ -518,15 +524,33 @@ export function AdmissionEnquiryForm({
       </div>
 
       {/* Actions */}
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         {isWhatsAppConfigured ? (
-          <button
-            type="submit"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-gold-400"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>Submit via WhatsApp</span>
-          </button>
+          <>
+            <button
+              type="submit"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-gold-400"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>
+                Submit via WhatsApp ({siteConfig.contact.phoneDisplay ?? ""})
+              </span>
+            </button>
+            {siteConfig.contact.secondaryWhatsappNumber && (
+              <button
+                type="button"
+                onClick={() =>
+                  submitToWhatsApp(siteConfig.contact.secondaryWhatsappNumber)
+                }
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
+              >
+                <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <span>
+                  WhatsApp ({siteConfig.contact.secondaryPhoneDisplay ?? ""})
+                </span>
+              </button>
+            )}
+          </>
         ) : (
           <>
             <button

@@ -58,16 +58,30 @@ export function ContactLocationSection() {
           {/* Click-to-Call, WhatsApp & Email Actions */}
           <div className="mt-6 space-y-3 border-t border-slate-200 pt-6">
             {contact.phoneDisplay && contact.phoneHref ? (
-              <a
-                href={contact.phoneHref}
-                className="flex min-h-[46px] items-center justify-between rounded-xl border border-slate-200 bg-ice-50 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:bg-white"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-royal-600" aria-hidden="true" />
-                  <span>Call: {contact.phoneDisplay}</span>
-                </span>
-                <span className="text-xs text-royal-600">Tap to Call</span>
-              </a>
+              <>
+                <a
+                  href={contact.phoneHref}
+                  className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-ice-50 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:bg-white"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Phone className="h-4 w-4 shrink-0 text-royal-600" aria-hidden="true" />
+                    <span>Call: {contact.phoneDisplay}</span>
+                  </span>
+                  <span className="shrink-0 text-xs text-royal-600">Tap to Call</span>
+                </a>
+                {contact.secondaryPhoneDisplay && contact.secondaryPhoneHref && (
+                  <a
+                    href={contact.secondaryPhoneHref}
+                    className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-slate-200 bg-ice-50 px-4 py-3 text-sm font-semibold text-navy-900 transition-colors hover:border-royal-600 hover:bg-white"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <Phone className="h-4 w-4 shrink-0 text-royal-600" aria-hidden="true" />
+                      <span>Call: {contact.secondaryPhoneDisplay}</span>
+                    </span>
+                    <span className="shrink-0 text-xs text-royal-600">Tap to Call</span>
+                  </a>
+                )}
+              </>
             ) : (
               <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-600">
                 <Phone className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
@@ -79,21 +93,44 @@ export function ContactLocationSection() {
             )}
 
             {contact.whatsappNumber ? (
-              <a
-                href={`https://wa.me/${contact.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[46px] items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <MessageCircle
-                    className="h-4 w-4 text-emerald-700"
-                    aria-hidden="true"
-                  />
-                  <span>WhatsApp Admission Desk</span>
-                </span>
-                <ExternalLink className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-              </a>
+              <>
+                <a
+                  href={`https://wa.me/${contact.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0 text-emerald-700"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp: {contact.phoneDisplay ?? `+${contact.whatsappNumber}`}</span>
+                  </span>
+                  <ExternalLink className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                </a>
+                {contact.secondaryWhatsappNumber && (
+                  <a
+                    href={`https://wa.me/${contact.secondaryWhatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex min-h-[46px] items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
+                  >
+                    <span className="inline-flex items-center gap-2.5">
+                      <MessageCircle
+                        className="h-4 w-4 shrink-0 text-emerald-700"
+                        aria-hidden="true"
+                      />
+                      <span>
+                        WhatsApp:{" "}
+                        {contact.secondaryPhoneDisplay ??
+                          `+${contact.secondaryWhatsappNumber}`}
+                      </span>
+                    </span>
+                    <ExternalLink className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  </a>
+                )}
+              </>
             ) : (
               <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-3 text-xs text-slate-600">
                 <MessageCircle

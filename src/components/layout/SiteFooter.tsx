@@ -186,17 +186,34 @@ export function SiteFooter() {
               </div>
 
               {siteConfig.contact.phoneDisplay && siteConfig.contact.phoneHref ? (
-                <div className="flex items-center gap-2.5">
-                  <Phone
-                    className="h-4 w-4 shrink-0 text-gold-400"
-                    aria-hidden="true"
-                  />
-                  <a
-                    href={siteConfig.contact.phoneHref}
-                    className="transition-colors hover:text-gold-400"
-                  >
-                    {siteConfig.contact.phoneDisplay}
-                  </a>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2.5">
+                    <Phone
+                      className="h-4 w-4 shrink-0 text-gold-400"
+                      aria-hidden="true"
+                    />
+                    <a
+                      href={siteConfig.contact.phoneHref}
+                      className="transition-colors hover:text-gold-400"
+                    >
+                      {siteConfig.contact.phoneDisplay}
+                    </a>
+                  </div>
+                  {siteConfig.contact.secondaryPhoneDisplay &&
+                    siteConfig.contact.secondaryPhoneHref && (
+                      <div className="flex items-center gap-2.5">
+                        <Phone
+                          className="h-4 w-4 shrink-0 text-gold-400"
+                          aria-hidden="true"
+                        />
+                        <a
+                          href={siteConfig.contact.secondaryPhoneHref}
+                          className="transition-colors hover:text-gold-400"
+                        >
+                          {siteConfig.contact.secondaryPhoneDisplay}
+                        </a>
+                      </div>
+                    )}
                 </div>
               ) : (
                 <div className="flex items-start gap-2.5 text-xs text-slate-400">
