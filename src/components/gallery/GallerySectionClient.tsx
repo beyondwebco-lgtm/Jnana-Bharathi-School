@@ -130,7 +130,11 @@ export function GallerySectionClient({
                     src={item.image}
                     alt={item.imageAlt}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={`h-full w-full transition-transform duration-500 ${
+                      item.fit === "contain"
+                        ? "bg-ivory-50 object-contain p-1.5 group-hover:scale-[1.02]"
+                        : "object-cover group-hover:scale-105"
+                    }`}
                   />
                   <div className="hidden sm:block pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/15 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
 

@@ -43,6 +43,7 @@ const facilityLinks = [
     label: "Transportation Facility",
     href: "/facilities#transportation-facility",
   },
+  { label: "Cultural Events", href: "/facilities#cultural-events" },
 ];
 
 export function SiteFooter() {

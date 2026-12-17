@@ -28,16 +28,17 @@ export function FacilitiesAsymmetricSection() {
         {/* Asymmetric Bento Grid of Campus Facilities */}
         <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {facilitiesList.map((facility, idx) => {
+            const isOddTail =
+              idx === facilitiesList.length - 1 &&
+              facilitiesList.length % 2 === 1;
             const spanClasses =
               idx === 0
                 ? "lg:col-span-6 min-h-[300px]"
                 : idx <= 2
                   ? "lg:col-span-3 min-h-[300px]"
-                  : idx >= 6
-                    ? "lg:col-span-6 min-h-[280px] sm:min-h-[300px]"
-                    : facility.gridSpan === "wide"
-                      ? "sm:col-span-2 lg:col-span-12 min-h-[280px] sm:min-h-[340px]"
-                      : "lg:col-span-4 min-h-[260px]";
+                  : isOddTail
+                    ? "sm:col-span-2 lg:col-span-4 min-h-[260px]"
+                    : "lg:col-span-4 min-h-[260px]";
 
             return (
               <Reveal

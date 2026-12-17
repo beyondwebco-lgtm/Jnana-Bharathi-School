@@ -1,6 +1,7 @@
 export const galleryCategories = [
   "All",
   "School Campus",
+  "IIT Foundation",
   "Classrooms",
   "Computer Education",
   "Robotics and AI",
@@ -24,6 +25,7 @@ export interface GalleryItem {
   image: string;
   imageAlt: string;
   aspect: "tall" | "wide" | "square";
+  fit?: "cover" | "contain";
   isRepresentativePlaceholder: boolean;
 }
 
@@ -50,6 +52,188 @@ export const galleryItems: GalleryItem[] = [
     imageAlt:
       "Front elevation and flag mast at Jnana Bharathi School campus, Kalyandurg",
     aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-assembly",
+    title: "Assembly",
+    category: "School Events",
+    caption: "Assembly",
+    image: "/images/gallery/assembly.webp",
+    imageAlt:
+      "Students gathered in disciplined rows for morning Assembly at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-ncc-7",
+    title: "NCC",
+    category: "NCC Activities",
+    caption: "NCC",
+    image: "/images/gallery/ncc-7.webp",
+    imageAlt:
+      "Boys NCC cadets marching during parade drill at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-ncc-8",
+    title: "NCC",
+    category: "NCC Activities",
+    caption: "NCC",
+    image: "/images/gallery/ncc-8.webp",
+    imageAlt:
+      "Girls NCC cadets in formation during NCC training on campus at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-drawing-classes-poster",
+    title: "Drawing classes",
+    category: "Creative Arts",
+    caption: "Drawing classes",
+    image: "/images/gallery/drawing-class-poster.webp",
+    imageAlt:
+      "Jnana Bharathi High School Drawing Class poster showcasing student sketching and creative art activities",
+    aspect: "tall",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-drawing-classes-session",
+    title: "Drawing classes",
+    category: "Creative Arts",
+    caption: "Drawing classes",
+    image: "/images/gallery/drawing-class-session.webp",
+    imageAlt:
+      "Students practicing drawing and sketching inside a hall during drawing classes at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-1",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-1.webp",
+    imageAlt:
+      "Jnana Bharathi High School Saturday Master Drill physical education poster",
+    aspect: "tall",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-2",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-2.webp",
+    imageAlt:
+      "Students gathered in formation on the campus playground for physical education at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-3",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-3.webp",
+    imageAlt:
+      "Students performing coordinated warm-up exercises during physical education on campus",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-4",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-4.webp",
+    imageAlt:
+      "Physical education instructor guiding student drills on the school ground at Jnana Bharathi School",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-5",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-5.webp",
+    imageAlt:
+      "Students practicing arm-extension mass physical training drills at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-6",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-6.webp",
+    imageAlt:
+      "Students performing stretching exercises during the Saturday Master Drill at Jnana Bharathi School",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-physical-education-7",
+    title: "PHYSICAL EDUCATION",
+    category: "Sports",
+    caption: "PHYSICAL EDUCATION",
+    image: "/images/gallery/physical-education-7.webp",
+    imageAlt:
+      "Students standing in disciplined rows during outdoor physical education training at Jnana Bharathi School",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-iit-foundation-1",
+    title: "IIT Foundation",
+    category: "IIT Foundation",
+    caption: "IIT Foundation",
+    image: "/images/gallery/iit-foundation-1.webp",
+    imageAlt:
+      "Jnana Bharathi Institution Simple Pendulum Experiment science learning poster",
+    aspect: "tall",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-iit-foundation-2",
+    title: "IIT Foundation",
+    category: "IIT Foundation",
+    caption: "IIT Foundation",
+    image: "/images/gallery/iit-foundation-2.webp",
+    imageAlt:
+      "Jnana Bharathi High School IIT JEE Orientation Class interactive session with IITians",
+    aspect: "tall",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-iit-foundation-3",
+    title: "IIT Foundation",
+    category: "IIT Foundation",
+    caption: "IIT Foundation",
+    image: "/images/gallery/iit-foundation-3.webp",
+    imageAlt:
+      "Jnana Bharathi High School IIT JEE YoY Objective Based Online Exam computer lab activity",
+    aspect: "tall",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-iit-foundation-4",
+    title: "IIT Foundation",
+    category: "IIT Foundation",
+    caption: "IIT Foundation",
+    image: "/images/gallery/iit-foundation-4.webp",
+    imageAlt:
+      "Jnana Bharathi Institution IIT JEE Based Exam -3 classroom assessment",
+    aspect: "tall",
+    fit: "contain",
     isRepresentativePlaceholder: false,
   },
   {
@@ -293,16 +477,147 @@ export const galleryItems: GalleryItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
-    id: "gal-events",
-    title: "School Assemblies & Academic Celebrations",
+    id: "gal-cultural-event-1",
+    title: "Cultural events",
     category: "School Events",
-    caption:
-      "Representative visual for institutional gatherings and student events (official photograph pending).",
-    image: "/images/gallery/school-events.webp",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-1.webp",
     imageAlt:
-      "Representative illustration of School Events — official photograph pending",
-    aspect: "square",
-    isRepresentativePlaceholder: true,
+      "Students performing patriotic cultural formation with the national flag at Jnana Bharathi School, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-2",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-2.webp",
+    imageAlt:
+      "Students presenting an Independence Day stage pyramid formation at Jnana Bharathi School",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-3",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-3.webp",
+    imageAlt:
+      "Students, teachers and school leadership celebrating with the Jnana Bharathi School banner on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-4",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-4.webp",
+    imageAlt:
+      "Students performing a mythological drama on stage during school cultural events",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-5",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-5.webp",
+    imageAlt:
+      "Girl students performing traditional classical dance on stage at cultural events",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-6",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-6.webp",
+    imageAlt:
+      "Cultural troupe, faculty and guests holding the Jnana Bharathi School banner on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-7",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-7.webp",
+    imageAlt:
+      "Students performing a traditional mythological dance-drama ensemble on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-8",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-8.webp",
+    imageAlt:
+      "Students presenting a costumed cultural dance performance on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-9",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-9.webp",
+    imageAlt:
+      "Students in traditional attire gathered on stage for school cultural programmes",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-10",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-10.webp",
+    imageAlt:
+      "Correspondent M. Ramesh Babu presenting a certificate to an NCC cadet during Independence Day celebrations",
+    aspect: "tall",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-11",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-11.webp",
+    imageAlt:
+      "Students singing a group cultural recital in traditional attire on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-12",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-12.webp",
+    imageAlt:
+      "Student welcoming Correspondent M. Ramesh Babu during Independence Day campus celebrations",
+    aspect: "tall",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-cultural-event-13",
+    title: "Cultural events",
+    category: "School Events",
+    caption: "Cultural events",
+    image: "/images/gallery/cultural-event-13.webp",
+    imageAlt:
+      "Group photograph of Jnana Bharathi School student performers and teacher on stage",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-hostel",
@@ -317,15 +632,25 @@ export const galleryItems: GalleryItem[] = [
     isRepresentativePlaceholder: true,
   },
   {
-    id: "gal-transport",
-    title: "School Transportation Network",
+    id: "gal-transport-1",
+    title: "Transportation facility",
     category: "Transportation",
-    caption:
-      "Representative visual for student school transportation facilities (official photograph pending).",
-    image: "/images/facilities/transportation.webp",
+    caption: "Transportation facility",
+    image: "/images/gallery/transportation-1.webp",
     imageAlt:
-      "Representative illustration of School Transportation — official photograph pending",
+      "Elevated view of the Jnana Bharathi School bus fleet lined up on campus, Kalyandurg",
     aspect: "wide",
-    isRepresentativePlaceholder: true,
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-transport-2",
+    title: "Transportation facility",
+    category: "Transportation",
+    caption: "Transportation facility",
+    image: "/images/gallery/transportation-2.webp",
+    imageAlt:
+      "Fleet of Jnana Bharathi school buses parked in front of the academic building, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
 ];

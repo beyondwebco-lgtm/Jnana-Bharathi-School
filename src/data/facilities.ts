@@ -122,4 +122,18 @@ export const facilitiesList: FacilityItem[] = [
     gridSpan: "featured",
     isRepresentativePlaceholder: false,
   },
+  {
+    id: "cultural-events",
+    title: "Cultural Events",
+    category: "Co-Curricular",
+    description:
+      "Vibrant stage programmes, national celebrations and student cultural performances.",
+    details:
+      "Annual celebrations, Independence Day cultural formations and themed stage events encourage teamwork, expression, confidence and shared school pride.",
+    image: "/images/facilities/cultural-events.webp",
+    imageAlt:
+      "Students performing a patriotic cultural formation with the national flag on the Jnana Bharathi School campus stage, Kalyandurg",
+    gridSpan: "standard",
+    isRepresentativePlaceholder: false,
+  },
 ];
