@@ -102,7 +102,7 @@ export const institutionalHighlights: InstitutionalHighlight[] = [
     id: "levels",
     value: "Primary–Secondary",
     label: "Primary to Secondary Education",
-    detail: "Structured academic foundations with IIT-JEE Foundation & SLRC.",
+    detail: "Structured academic foundations with IIT-JEE Foundation coaching.",
     iconName: "graduation-cap",
   },
   {

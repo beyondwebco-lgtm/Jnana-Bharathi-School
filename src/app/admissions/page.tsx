@@ -17,7 +17,7 @@ export const metadata: Metadata = buildPageMetadata({
 const admissionHighlights = [
   "36+ Years of Educational Experience (Est. June 1990)",
   "Primary to Secondary Education",
-  "IIT-JEE Foundation & SLRC Enrichment",
+  "IIT-JEE Foundation Coaching",
   "Digital Classrooms, Robotics, AI & Coding",
   "NCC for Boys and Girls & Sports",
   "Optional Hostel & Transportation Facilities",

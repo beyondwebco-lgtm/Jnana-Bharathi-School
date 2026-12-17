@@ -86,26 +86,6 @@ export const academicProgrammes: AcademicProgramme[] = [
     href: "/academics/iit-jee-foundation",
     isRepresentativePlaceholder: false,
   },
-  {
-    id: "slrc-enrichment",
-    title: "SLRC and Academic Enrichment",
-    shortTag: "Enrichment & Support",
-    summary:
-      "Supporting students through structured academic enrichment programmes and additional learning opportunities.",
-    details:
-      "SLRC and Academic Enrichment initiatives provide guided reinforcement, skill development and additional learning opportunities so every learner can strengthen core concepts and grow with confidence.",
-    highlights: [
-      "Structured academic enrichment and guided reinforcement",
-      "Focused support for communication and study skills",
-      "Practical learning and library-supported inquiry",
-      "Holistic encouragement tailored to student progress",
-    ],
-    image: "/images/academics/slrc-enrichment.webp",
-    imageAlt:
-      "SLRC and Academic Enrichment — Skill Development, Creative Learning and Enrichment Programs at Jnana Bharathi School",
-    href: "/academics#slrc-enrichment",
-    isRepresentativePlaceholder: false,
-  },
 ];
 
 export const technologyInitiatives: TechInitiative[] = [

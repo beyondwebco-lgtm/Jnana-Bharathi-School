@@ -12,9 +12,9 @@ import { AdmissionCtaBanner } from "@/components/ui/AdmissionCtaBanner";
 import { RepresentativeImageBadge } from "@/components/ui/RepresentativeImageBadge";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Academics | Primary, Secondary, IIT-JEE Foundation & SLRC",
+  title: "Academics | Primary, Secondary & IIT-JEE Foundation",
   description:
-    "Explore Primary Education, Secondary Education, IIT-JEE Foundation Coaching, SLRC Academic Enrichment and Skill Development programmes at Jnana Bharathi School, Kalyandurg.",
+    "Explore Primary Education, Secondary Education, IIT-JEE Foundation Coaching and Skill Development programmes at Jnana Bharathi School, Kalyandurg.",
   path: "/academics",
 });
 
@@ -24,7 +24,7 @@ export default function AcademicsPage() {
       <PageBanner
         eyebrow="Academic Excellence"
         title="Structured Learning from Primary to Secondary Education"
-        description="Combining strong academic foundations with IIT-JEE Foundation coaching, SLRC enrichment, digital classrooms and practical skill development."
+        description="Combining strong academic foundations with IIT-JEE Foundation coaching, digital classrooms and practical skill development."
         breadcrumbs={[
           { name: "Home", href: "/" },
           { name: "Academics", href: "/academics" },
@@ -37,7 +37,7 @@ export default function AcademicsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Academic Pathways"
-            title="Four Pillars of Academic Formation"
+            title="Core Pillars of Academic Formation"
             description="Every stage is designed to nurture conceptual clarity, analytical confidence, discipline and genuine curiosity."
           />
 

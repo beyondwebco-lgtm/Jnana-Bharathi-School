@@ -14,7 +14,7 @@ export function AcademicProgrammesSection() {
           <SectionHeading
             eyebrow="Academic Programmes"
             title="Building Strong Foundations for a Successful Future"
-            description="Structured learning pathways from primary grades to secondary education, supported by IIT-JEE Foundation coaching and academic enrichment."
+            description="Structured learning pathways from primary grades to secondary education, supported by IIT-JEE Foundation coaching."
           />
           <Link
             href="/academics"
@@ -25,7 +25,7 @@ export function AcademicProgrammesSection() {
           </Link>
         </div>
 
-        <StaggerContainer className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
+        <StaggerContainer className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
           {academicProgrammes.map((programme) => {
             const isPlaceholder =
               programme.isRepresentativePlaceholder !== false;

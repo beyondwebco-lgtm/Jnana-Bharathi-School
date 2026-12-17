@@ -23,7 +23,6 @@ const academicLinks = [
     href: "/academics/iit-jee-foundation",
   },
   { label: "Robotics, AI and Coding", href: "/academics/technology" },
-  { label: "SLRC & Academic Enrichment", href: "/academics#slrc-enrichment" },
 ];
 
 const facilityLinks = [

@@ -78,7 +78,7 @@ export default function IitJeeFoundationPage() {
                 {[
                   "Strong conceptual foundation in Mathematics and Science",
                   "Structured problem-solving exercises and guided reinforcement",
-                  "Integration with Digital Classrooms, Vedic Maths and SLRC support",
+                  "Integration with Digital Classrooms and Vedic Maths support",
                   "Balanced approach preserving holistic school and co-curricular life",
                 ].map((point) => (
                   <li
