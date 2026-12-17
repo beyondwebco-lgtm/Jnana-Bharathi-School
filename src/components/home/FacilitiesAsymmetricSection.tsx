@@ -33,9 +33,11 @@ export function FacilitiesAsymmetricSection() {
                 ? "lg:col-span-6 min-h-[300px]"
                 : idx <= 2
                   ? "lg:col-span-3 min-h-[300px]"
-                  : facility.gridSpan === "wide"
-                    ? "sm:col-span-2 lg:col-span-12 min-h-[280px] sm:min-h-[340px]"
-                    : "lg:col-span-4 min-h-[260px]";
+                  : idx >= 6
+                    ? "lg:col-span-6 min-h-[280px] sm:min-h-[300px]"
+                    : facility.gridSpan === "wide"
+                      ? "sm:col-span-2 lg:col-span-12 min-h-[280px] sm:min-h-[340px]"
+                      : "lg:col-span-4 min-h-[260px]";
 
             return (
               <Reveal

@@ -8,7 +8,7 @@ import { AdmissionCtaBanner } from "@/components/ui/AdmissionCtaBanner";
 export const metadata: Metadata = buildPageMetadata({
   title: "Campus Facilities | Digital Classrooms, Hostel, Transport & NCC",
   description:
-    "Explore Digital Classrooms, Computer Education, Robotics & AI, Library, Hostel, Transportation, Sports, NCC Training, Creative Arts and Educational Tours at Jnana Bharathi Institutions, Kalyandurg.",
+    "Explore Digital Classrooms, Library, IIT Foundation online exams, Sports, NCC Training, Creative Arts, Assembly and Transportation facilities at Jnana Bharathi Institutions, Kalyandurg.",
   path: "/facilities",
   keywords: [
     "Schools with Hostel Facilities in Kalyandurg",

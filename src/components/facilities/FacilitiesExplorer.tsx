@@ -8,6 +8,7 @@ const categories = [
   "All",
   "Academic & Tech",
   "Co-Curricular",
+  "Campus Support",
 ] as const;
 
 type FilterCat = (typeof categories)[number];

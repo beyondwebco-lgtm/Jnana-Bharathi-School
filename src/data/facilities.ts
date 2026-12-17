@@ -1,7 +1,7 @@
 export interface FacilityItem {
   id: string;
   title: string;
-  category: "Academic & Tech" | "Co-Curricular";
+  category: "Academic & Tech" | "Co-Curricular" | "Campus Support";
   description: string;
   details: string;
   image: string;
@@ -81,15 +81,16 @@ export const facilitiesList: FacilityItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
-    id: "educational-tours",
-    title: "Educational Tours",
-    category: "Co-Curricular",
-    description: "Providing learning experiences beyond the classroom.",
+    id: "iit-foundation",
+    title: "IIT Foundation",
+    category: "Academic & Tech",
+    description:
+      "IIT-based online exams, conceptual training and computer-based assessment readiness.",
     details:
-      "Organized educational tours broaden students' perspectives through real-world observation, shared discovery and experiential learning.",
-    image: "/images/facilities/educational-tours.webp",
+      "Students gain structured exposure to IIT Foundation concepts alongside computer-based online exams to build analytical speed, accuracy and competitive confidence.",
+    image: "/images/facilities/iit-foundation.webp",
     imageAlt:
-      "Students and teacher on an educational heritage tour at Jnana Bharathi School",
+      "Students taking IIT-based online exam in the computer lab at Jnana Bharathi High School, Kalyandurg",
     gridSpan: "standard",
     isRepresentativePlaceholder: false,
   },
@@ -104,7 +105,21 @@ export const facilitiesList: FacilityItem[] = [
     image: "/images/facilities/assembly.webp",
     imageAlt:
       "Students gathered in disciplined rows during morning Assembly in the Jnana Bharathi School campus courtyard, Kalyandurg",
-    gridSpan: "wide",
+    gridSpan: "featured",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "transportation-facility",
+    title: "Transportation Facility",
+    category: "Campus Support",
+    description:
+      "School transportation facilities supporting safe daily student commutes.",
+    details:
+      "School buses help students commute conveniently between their homes and campus with supervised, dependable daily transport support.",
+    image: "/images/facilities/transportation.webp",
+    imageAlt:
+      "Fleet of Jnana Bharathi school buses parked on campus in front of the school building, Kalyandurg",
+    gridSpan: "featured",
     isRepresentativePlaceholder: false,
   },
 ];

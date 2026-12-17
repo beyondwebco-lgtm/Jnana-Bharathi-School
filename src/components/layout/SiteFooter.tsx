@@ -37,8 +37,12 @@ const facilityLinks = [
     label: "Drawing & Creative Arts",
     href: "/facilities#drawing-creative-arts",
   },
-  { label: "Educational Tours", href: "/facilities#educational-tours" },
+  { label: "IIT Foundation", href: "/facilities#iit-foundation" },
   { label: "Assembly", href: "/facilities#assembly" },
+  {
+    label: "Transportation Facility",
+    href: "/facilities#transportation-facility",
+  },
 ];
 
 export function SiteFooter() {
