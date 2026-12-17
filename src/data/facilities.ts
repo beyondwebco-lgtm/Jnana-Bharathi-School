@@ -93,4 +93,18 @@ export const facilitiesList: FacilityItem[] = [
     gridSpan: "standard",
     isRepresentativePlaceholder: false,
   },
+  {
+    id: "assembly",
+    title: "Assembly",
+    category: "Co-Curricular",
+    description:
+      "Daily open-air campus morning assembly nurturing unity, values and student discipline.",
+    details:
+      "Students gather across the open campus courtyard each morning for prayer, thought for the day, announcements and disciplined collective conduct.",
+    image: "/images/facilities/assembly.webp",
+    imageAlt:
+      "Students gathered in disciplined rows during morning Assembly in the Jnana Bharathi School campus courtyard, Kalyandurg",
+    gridSpan: "wide",
+    isRepresentativePlaceholder: false,
+  },
 ];

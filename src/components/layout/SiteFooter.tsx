@@ -38,6 +38,7 @@ const facilityLinks = [
     href: "/facilities#drawing-creative-arts",
   },
   { label: "Educational Tours", href: "/facilities#educational-tours" },
+  { label: "Assembly", href: "/facilities#assembly" },
 ];
 
 export function SiteFooter() {
