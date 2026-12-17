@@ -219,7 +219,7 @@ export function SiteFooter() {
                   />
                   <a
                     href={`mailto:${siteConfig.contact.email}`}
-                    className="transition-colors hover:text-gold-400"
+                    className="break-all transition-colors hover:text-gold-400"
                   >
                     {siteConfig.contact.email}
                   </a>

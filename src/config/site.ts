@@ -45,7 +45,7 @@ export const siteConfig = {
     phoneDisplay: null as string | null,
     phoneHref: null as string | null,
     whatsappNumber: null as string | null, // e.g. "91XXXXXXXXXX" (digits only with country code)
-    email: null as string | null,
+    email: "jnanabharathi977@gmail.com" as string | null,
     officeHours: "Monday – Saturday (Working Days)",
   },
   domain: {
