@@ -49,4 +49,13 @@ export const heroImages: HeroImageSlide[] = [
     fit: "cover",
     objectPosition: "object-[center_65%]",
   },
+  {
+    id: "hero-main-entrance",
+    src: "/images/hero/hero-5.webp",
+    alt: "Jnana Bharathi Educational Institutions front entrance gate and campus building, Dodagatta Road, Kalyandurg",
+    width: 1600,
+    height: 719,
+    fit: "cover",
+    objectPosition: "object-[center_60%]",
+  },
 ];
