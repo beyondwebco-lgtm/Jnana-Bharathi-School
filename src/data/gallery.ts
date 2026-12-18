@@ -476,14 +476,111 @@ export const galleryItems: GalleryItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
-    id: "gal-tours",
-    title: "Educational Tours & Field Learning",
+    id: "gal-tour-1",
+    title: "Birla Planetarium & Periyar Science Centre",
     category: "Educational Tours",
     caption:
-      "Students and faculty exploring heritage sites during guided educational tours at Jnana Bharathi School.",
-    image: "/images/facilities/educational-tours.webp",
+      "Educational excursion highlights covering Birla Planetarium and Periyar Science & Technology Centre.",
+    image: "/images/gallery/tour-1.webp",
     imageAlt:
-      "Students and teacher on an educational heritage tour at Jnana Bharathi School",
+      "Birla Planetarium and Periyar Science & Technology Centre educational tour collage",
+    aspect: "wide",
+    fit: "contain",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-2",
+    title: "Periyar Science & Technology Centre Visit",
+    category: "Educational Tours",
+    caption:
+      "Students visiting Periyar Science and Technology Centre during the academic educational tour.",
+    image: "/images/gallery/tour-2.webp",
+    imageAlt:
+      "Entrance facade of Periyar Science and Technology Centre visited during the Jnana Bharathi educational tour",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-3",
+    title: "Campus Briefing During Educational Tour",
+    category: "Educational Tours",
+    caption:
+      "Students assembled attentively for a guided briefing along the educational tour route.",
+    image: "/images/gallery/tour-3.webp",
+    imageAlt:
+      "Students listening to a guide during an outdoor educational tour briefing",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-4",
+    title: "Madras Crocodile Bank Trust Excursion",
+    category: "Educational Tours",
+    caption:
+      "Jnana Bharathi students and teachers outside Madras Crocodile Bank Trust (Centre for Herpetology).",
+    image: "/images/gallery/tour-4.webp",
+    imageAlt:
+      "Jnana Bharathi students group photo in front of Madras Crocodile Bank Trust",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-5",
+    title: "Mahabalipuram Heritage Monument Tour",
+    category: "Educational Tours",
+    caption:
+      "Students and faculty exploring stone-carved heritage architecture at Mahabalipuram during the tour.",
+    image: "/images/gallery/tour-5.webp",
+    imageAlt:
+      "Students and faculty posed in front of historic rock-cut monuments at Mahabalipuram",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-6",
+    title: "University & Engineering Campus Visit",
+    category: "Educational Tours",
+    caption:
+      "Group photograph of Jnana Bharathi students and staff during the higher-education campus excursion.",
+    image: "/images/gallery/tour-6.webp",
+    imageAlt:
+      "Jnana Bharathi students and faculty posing at an engineering college campus during educational tour",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-7",
+    title: "Coastal Beach Excursion",
+    category: "Educational Tours",
+    caption:
+      "Joyful evening by the coastline for students and faculty during the school educational tour.",
+    image: "/images/gallery/tour-7.webp",
+    imageAlt:
+      "Jnana Bharathi students enjoying waves at the beach with faculty during the educational tour",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-8",
+    title: "Aviation & Engineering Exhibit Visit",
+    category: "Educational Tours",
+    caption:
+      "Students and teachers standing beside the IN235 aircraft display during the campus science visit.",
+    image: "/images/gallery/tour-8.webp",
+    imageAlt:
+      "Students and teachers photographed next to aircraft exhibit IN235 during the educational tour",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-tour-9",
+    title: "Anna Centenary Library Reading Session",
+    category: "Educational Tours",
+    caption:
+      "Students seated in a reading circle inside the children's library wing during the tour.",
+    image: "/images/gallery/tour-9.webp",
+    imageAlt:
+      "Students seated together reading books in a large library hall during the educational tour",
     aspect: "wide",
     isRepresentativePlaceholder: false,
   },
