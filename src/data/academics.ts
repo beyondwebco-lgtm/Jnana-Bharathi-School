@@ -86,6 +86,26 @@ export const academicProgrammes: AcademicProgramme[] = [
     href: "/academics/iit-jee-foundation",
     isRepresentativePlaceholder: false,
   },
+  {
+    id: "junior-college",
+    title: "Jnana Bharathi Junior College",
+    shortTag: "Intermediate Education",
+    summary:
+      "Intermediate courses across MPC, BiPC, CEC and MEC streams focused on discipline and higher-education readiness.",
+    details:
+      "Jnana Bharathi Junior College offers structured Intermediate education in MPC, BiPC, CEC and MEC groups, combining subject depth, laboratory practice and dedicated academic guidance.",
+    highlights: [
+      "Intermediate streams: MPC, BiPC, CEC and MEC",
+      "Concept mastery with dedicated faculty mentorship",
+      "Focused preparation for board exams and higher studies",
+      "Structured campus discipline and supportive learning environment",
+    ],
+    image: "/images/academics/junior-college.webp",
+    imageAlt:
+      "Jnana Bharathi Junior College campus building offering Intermediate MPC, BiPC, CEC and MEC streams",
+    href: "/academics#junior-college",
+    isRepresentativePlaceholder: false,
+  },
 ];
 
 export const technologyInitiatives: TechInitiative[] = [

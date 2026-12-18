@@ -22,6 +22,7 @@ const academicLinks = [
     label: "IIT-JEE Foundation Coaching",
     href: "/academics/iit-jee-foundation",
   },
+  { label: "Jnana Bharathi Junior College", href: "/academics#junior-college" },
   { label: "Robotics, AI and Coding", href: "/academics/technology" },
 ];
 
