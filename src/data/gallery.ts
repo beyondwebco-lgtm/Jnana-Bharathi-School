@@ -620,16 +620,59 @@ export const galleryItems: GalleryItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
-    id: "gal-hostel",
-    title: "Residential Hostel Support",
+    id: "gal-hostel-1",
+    title: "Hostel pics",
     category: "Hostel",
-    caption:
-      "Representative visual for student residential hostel facilities (official photograph pending).",
-    image: "/images/facilities/hostel.webp",
+    caption: "Hostel pics",
+    image: "/images/gallery/hostel-1.webp",
     imageAlt:
-      "Representative illustration of Hostel facilities — official photograph pending",
-    aspect: "square",
-    isRepresentativePlaceholder: true,
+      "Exterior view of the residential hostel building at Jnana Bharathi Institutions, Kalyandurg",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-hostel-2",
+    title: "Hostel pics",
+    category: "Hostel",
+    caption: "Hostel pics",
+    image: "/images/gallery/hostel-2.webp",
+    imageAlt:
+      "Clean tiled washroom bay inside the Jnana Bharathi residential hostel",
+    aspect: "tall",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-hostel-3",
+    title: "Hostel pics",
+    category: "Hostel",
+    caption: "Hostel pics",
+    image: "/images/gallery/hostel-3.webp",
+    imageAlt:
+      "Clean Western restroom cubicle inside the student hostel facility",
+    aspect: "tall",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-hostel-4",
+    title: "Hostel pics",
+    category: "Hostel",
+    caption: "Hostel pics",
+    image: "/images/gallery/hostel-4.webp",
+    imageAlt:
+      "Spacious residential hostel dormitory hall with storage shelves at Jnana Bharathi School",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
+    id: "gal-hostel-5",
+    title: "Hostel pics",
+    category: "Hostel",
+    caption: "Hostel pics",
+    image: "/images/gallery/hostel-5.webp",
+    imageAlt:
+      "Tiled individual bathing cubicles in the Jnana Bharathi student hostel",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
   },
   {
     id: "gal-transport-1",
