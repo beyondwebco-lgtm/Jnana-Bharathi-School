@@ -73,6 +73,11 @@ export function ManagementSection({
                   <h3 className="font-serif text-xl font-bold text-navy-900">
                     {member.name}
                   </h3>
+                  {member.qualification && (
+                    <p className="mt-1 text-xs font-semibold tracking-wide text-slate-600">
+                      {member.qualification}
+                    </p>
+                  )}
                   <p className="mt-1.5 text-sm font-medium text-royal-600">
                     {member.role}
                   </p>

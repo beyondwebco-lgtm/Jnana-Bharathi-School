@@ -1,6 +1,7 @@
 export interface LeadershipMember {
   id: string;
   name: string;
+  qualification: string;
   role: string;
   initials: string;
   portraitImage: string | null;
@@ -11,6 +12,7 @@ export const managementLeadership: LeadershipMember[] = [
   {
     id: "m-ramesh-babu",
     name: "M. Ramesh Babu",
+    qualification: "M.A., M.Sc., M.Ed., M.Phil.",
     role: "Correspondent & Management",
     initials: "MR",
     portraitImage: "/images/management/m-ramesh-babu.webp",
@@ -20,6 +22,7 @@ export const managementLeadership: LeadershipMember[] = [
   {
     id: "m-sasikala",
     name: "M. Sasikala",
+    qualification: "B.A. Graduation",
     role: "Management",
     initials: "MS",
     portraitImage: "/images/management/m-sasikala.webp",
@@ -29,6 +32,7 @@ export const managementLeadership: LeadershipMember[] = [
   {
     id: "b-srisaila",
     name: "B. Srisaila",
+    qualification: "M.Sc., B.Ed.",
     role: "Headmaster",
     initials: "BS",
     portraitImage: "/images/management/b-srisaila.webp",
@@ -37,11 +41,12 @@ export const managementLeadership: LeadershipMember[] = [
   },
   {
     id: "shaheedha",
-    name: "Shaheedha",
+    name: "S. Shaheedha",
+    qualification: "M.A., B.Ed.",
     role: "Junior College Principal",
-    initials: "SH",
+    initials: "SS",
     portraitImage: "/images/management/shaheedha.webp",
     portraitAlt:
-      "Portrait of Shaheedha, Junior College Principal at Jnana Bharathi Institutions",
+      "Portrait of S. Shaheedha, Junior College Principal at Jnana Bharathi Institutions",
   },
 ];
