@@ -75,7 +75,7 @@ export function SiteHeader() {
                 {siteConfig.experienceYears} Years of Educational Excellence
               </span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="hidden sm:inline-flex items-center gap-1.5">
               <MapPin
                 className="h-3.5 w-3.5 shrink-0 text-gold-400"
                 aria-hidden="true"

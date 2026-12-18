@@ -24,7 +24,7 @@ export function AcademicSubnav() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Academic pages"
-          className="flex flex-wrap gap-2 py-3.5"
+          className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto py-3.5 sm:flex-wrap sm:overflow-visible"
         >
           {tabs.map((tab) => {
             const active = pathname === tab.href;
@@ -33,7 +33,7 @@ export function AcademicSubnav() {
                 key={tab.href}
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-4 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                   active
                     ? "bg-navy-900 text-white shadow-xs"
                     : "bg-white text-charcoal-900 border border-slate-200 hover:border-royal-600/40 hover:text-royal-600"

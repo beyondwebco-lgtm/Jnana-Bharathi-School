@@ -26,7 +26,7 @@ export function FacilitiesExplorer() {
       <div
         role="tablist"
         aria-label="Filter campus facilities"
-        className="flex flex-wrap gap-2.5"
+        className="no-scrollbar flex flex-nowrap gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
       >
         {categories.map((cat) => {
           const active = activeCategory === cat;
@@ -37,7 +37,7 @@ export function FacilitiesExplorer() {
               role="tab"
               aria-selected={active}
               onClick={() => setActiveCategory(cat)}
-              className={`min-h-[42px] rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+              className={`min-h-[42px] shrink-0 whitespace-nowrap rounded-full px-5 py-2 text-xs font-semibold transition-all duration-200 sm:text-sm ${
                 active
                   ? "bg-navy-900 text-white ring-1 ring-gold-500/60"
                   : "border border-slate-200 bg-white text-charcoal-900 hover:bg-ice-50"

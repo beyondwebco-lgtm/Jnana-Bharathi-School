@@ -70,11 +70,11 @@ export function GallerySectionClient({
 
   return (
     <div>
-      {/* Category Filter Pills */}
+      {/* Category Filter Pills (horizontal swipe on mobile, wrapped on tablet/desktop) */}
       <div
         role="tablist"
         aria-label="Filter gallery by category"
-        className="flex flex-wrap gap-2"
+        className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
       >
         {galleryCategories.map((category) => {
           const active = selectedCategory === category;
@@ -88,7 +88,7 @@ export function GallerySectionClient({
                 setSelectedCategory(category);
                 setLightboxIndex(null);
               }}
-              className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-medium transition-all sm:text-sm ${
+              className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 sm:text-sm ${
                 active
                   ? "bg-navy-900 text-white shadow-sm ring-1 ring-gold-500/60"
                   : "border border-slate-200 bg-white text-charcoal-900 hover:border-navy-900/30 hover:bg-ice-50"

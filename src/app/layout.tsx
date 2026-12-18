@@ -3,6 +3,7 @@ import { Inter, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageTransition } from "@/components/layout/PageTransition";
 import { FloatingContactActions } from "@/components/layout/FloatingContactActions";
 import { getSchoolStructuredData } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
@@ -67,7 +68,7 @@ export default function RootLayout({
         </a>
         <SiteHeader />
         <main id="main-content" className="flex-1">
-          {children}
+          <PageTransition>{children}</PageTransition>
         </main>
         <SiteFooter />
         <FloatingContactActions />

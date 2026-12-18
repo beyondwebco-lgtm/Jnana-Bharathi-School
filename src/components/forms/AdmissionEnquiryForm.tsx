@@ -529,9 +529,9 @@ export function AdmissionEnquiryForm({
           <>
             <button
               type="submit"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold-500 px-6 py-3 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-gold-400"
+              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-gold-500 px-4 py-3 text-center text-xs font-semibold text-navy-950 shadow-sm transition-all duration-200 hover:bg-gold-400 sm:px-6 sm:text-sm"
             >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 Submit via WhatsApp ({siteConfig.contact.phoneDisplay ?? ""})
               </span>
@@ -542,9 +542,9 @@ export function AdmissionEnquiryForm({
                 onClick={() =>
                   submitToWhatsApp(siteConfig.contact.secondaryWhatsappNumber)
                 }
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-950 transition-colors hover:bg-emerald-100"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-4 py-3 text-center text-xs font-semibold text-emerald-950 transition-all duration-200 hover:bg-emerald-100 sm:px-5 sm:text-sm"
               >
-                <MessageCircle className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
                 <span>
                   WhatsApp ({siteConfig.contact.secondaryPhoneDisplay ?? ""})
                 </span>

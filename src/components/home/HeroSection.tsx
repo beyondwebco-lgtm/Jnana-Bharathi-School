@@ -186,7 +186,7 @@ export function HeroSection() {
         Jnana Bharathi School, Kalyandurg — Educational Excellence Since 1990
       </h1>
       {/* Responsive Aspect-Locked Viewport Container (prevents CLS across breakpoints) */}
-      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[82vh] overflow-hidden bg-white">
+      <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[80vh] lg:max-h-[680px] overflow-hidden bg-white touch-pan-y">
         <div
           ref={trackRef}
           onTransitionEnd={handleTransitionEnd}
