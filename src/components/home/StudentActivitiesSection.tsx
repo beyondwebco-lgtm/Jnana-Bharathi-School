@@ -81,8 +81,8 @@ export function StudentActivitiesSection() {
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2 overflow-hidden rounded-2xl border border-gold-500/35 bg-navy-900 relative">
                 <img
-                  src="/images/facilities/ncc.webp"
-                  alt="NCC cadets marching during NCC training at Jnana Bharathi School, Kalyandurg"
+                  src="/images/gallery/ncc-9.webp"
+                  alt="Jnana Bharathi School girls NCC cadet contingent with Correspondent M. Ramesh Babu and faculty on campus"
                   loading="lazy"
                   className="aspect-[16/9] w-full object-cover"
                 />

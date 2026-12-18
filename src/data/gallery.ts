@@ -88,6 +88,17 @@ export const galleryItems: GalleryItem[] = [
     isRepresentativePlaceholder: false,
   },
   {
+    id: "gal-ncc-9",
+    title: "NCC",
+    category: "NCC Activities",
+    caption: "NCC",
+    image: "/images/gallery/ncc-9.webp",
+    imageAlt:
+      "Jnana Bharathi School girls NCC cadet contingent with Correspondent M. Ramesh Babu and faculty on campus",
+    aspect: "wide",
+    isRepresentativePlaceholder: false,
+  },
+  {
     id: "gal-drawing-classes-poster",
     title: "Drawing classes",
     category: "Creative Arts",

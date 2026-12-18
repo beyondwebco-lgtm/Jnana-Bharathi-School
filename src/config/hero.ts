@@ -43,9 +43,9 @@ export const heroImages: HeroImageSlide[] = [
   {
     id: "hero-ncc-parade",
     src: "/images/hero/hero-4.webp",
-    alt: "Jnana Bharathi School NCC cadets marching during parade drill on campus",
-    width: 1024,
-    height: 768,
+    alt: "Jnana Bharathi School girls NCC cadet contingent with Correspondent M. Ramesh Babu and faculty on campus",
+    width: 1600,
+    height: 720,
     fit: "cover",
     objectPosition: "object-[center_65%]",
   },
